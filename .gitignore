@@ -1,0 +1,38 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 测试与工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 运行产物与索引缓存
+outputs/
+backend/data/index/
+
+# 本地配置与密钥（.env.example 要进版本库）
+.env
+.env.*
+!.env.example
+
+# 正式资料与客户方案只留在本地
+backend/data/kb_docs/**/*真实*
+backend/data/kb_docs/style_kb/
+
+# 编辑器与临时文件
+.idea/
+.vscode/
+.claude/
+tmp/
+*.swp
+*.lnk
+~$*

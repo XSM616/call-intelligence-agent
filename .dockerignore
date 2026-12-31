@@ -1,0 +1,41 @@
+# 构建上下文是项目根目录（deploy/Dockerfile 的 context: ..），
+# 不排除的话 .venv / outputs 里的 .pptx 会整包发给 daemon，构建又慢又大。
+
+# 虚拟环境与解释器缓存
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 测试与工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 运行产物（容器里通过 volume 挂载 ../outputs）
+outputs/
+*.lnk
+
+# 本机缓存：OCR / 文档解析 / 向量缓存。前两个装的是上传文档的抽取文本，
+# 打进镜像层等于把客户资料带进了镜像仓库；换台机器重算即可
+backend/data/index/
+
+# 本地配置与密钥：绝不进镜像层
+.env
+.env.*
+!.env.example
+
+# 版本控制与编辑器
+.git/
+.gitignore
+.idea/
+.vscode/
+*.swp
+
+# 文档（镜像里用不到）
+*.md
+!backend/skills/**/*.md

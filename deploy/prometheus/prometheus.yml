@@ -1,0 +1,17 @@
+# Prometheus 抓取配置：监控 call-intelligence-agent 后端
+# 使用：docker compose --profile monitoring up -d prometheus grafana
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+# 欠费、降级比例过高、语义复核不可用、token 超预算
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: call-intelligence-agent
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["backend:8080"]
+        labels:
+          service: call-intelligence-agent

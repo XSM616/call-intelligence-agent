@@ -1,0 +1,15 @@
+# Grafana 数据源自动配置。
+# isDefault: true 很关键——dashboard.json 的面板没有写死 datasource uid，
+# 未指定 datasource 的面板会落到默认数据源上，看板才不会是空的。
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: cia-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 10s        # 与 prometheus.yml 的 scrape_interval 对齐

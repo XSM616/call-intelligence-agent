@@ -1,0 +1,49 @@
+# 告警规则。由 prometheus.yml 的 rule_files 加载。
+#
+# 这些规则管的是"出错了但链路没断"的情况：项目每个外部依赖都有降级，方案总能出来，
+# 但降级会把问题悄悄盖住——2026-11 评测时 DashScope 账号欠费，链路照样出方案，
+# 只是全退回了规则模式，没有任何报错。指标来源见 src/observability/degradation.py。
+#
+# 通知渠道（企业微信 / 钉钉 / 邮件）由 Alertmanager 路由，部署时按公司现有渠道接入。
+
+groups:
+  - name: call-intelligence-agent
+    rules:
+      - alert: LLMAccountArrearage
+        # 服务商返回欠费错误码：所有走大模型的环节都在降级，需要立刻充值
+        expr: sum(increase(cia_degradations_total{reason="Arrearage"}[5m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: 大模型账号欠费
+          description: 近 5 分钟出现欠费错误，方案生成正在退回规则模式，请立即充值。
+
+      - alert: DegradationRatioHigh
+        # 降级次数 / 方案数。一份方案可能多个环节降级，所以是"平均每份方案的降级次数"
+        expr: |
+          sum(increase(cia_degradations_total[15m]))
+            / clamp_min(sum(increase(cia_proposals_total[15m])), 1) > 0.2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 方案生成降级比例过高
+          description: 近 15 分钟平均每份方案降级超过 0.2 次，检查大模型、Embedding、重排服务是否稳定。
+
+      - alert: SemanticGuardDown
+        # 语义复核挂了 = 合规只剩规则校验（对抗集上规则只拦得住 39%）
+        expr: sum(increase(cia_degradations_total{component="semantic_guard"}[15m])) > 3
+        labels:
+          severity: warning
+        annotations:
+          summary: 合规语义复核不可用
+          description: 近 15 分钟语义复核多次失败，合规只剩规则校验，请提醒销售重点复核表达层文字。
+
+      - alert: DailyTokenBudgetExceeded
+        # 阈值是占位值，按实际采购的额度设置
+        expr: sum(increase(cia_llm_tokens_total[1d])) > 5000000
+        labels:
+          severity: warning
+        annotations:
+          summary: 当日大模型 token 用量超预算
+          description: 过去 24 小时 token 消耗超过预算阈值，检查是否有异常批量调用。

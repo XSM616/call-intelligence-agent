@@ -1,0 +1,110 @@
+{
+  "title": "通话分析方案推荐 Agent",
+  "uid": "cia-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "LLM 调用总次数",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "sum(increase(cia_llm_calls_total[1h]))", "legendFormat": "调用数"}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Token 消耗（近1h）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "targets": [
+        {"expr": "sum(increase(cia_llm_tokens_total[1h]))", "legendFormat": "tokens"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "方案生成数（近1h）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 0},
+      "targets": [
+        {"expr": "sum(increase(cia_proposals_total[1h]))", "legendFormat": "方案数"}
+      ]
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "活跃会话（当前）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "sum(cia_session_active)", "legendFormat": "会话数"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Token 消耗趋势（按模型）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "targets": [
+        {"expr": "sum by (model) (rate(cia_llm_tokens_total[5m]))", "legendFormat": "{{model}} {{type}}"}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "HTTP 调用频次（按端点）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "targets": [
+        {"expr": "sum by (endpoint) (rate(cia_http_requests_total[5m]))", "legendFormat": "{{endpoint}}"}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "HTTP P95 延迟（按端点）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(cia_http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{endpoint}}"}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Top 用户（调用排行）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 6, "x": 12, "y": 12},
+      "targets": [
+        {"expr": "topk(10, sum by (user) (increase(cia_user_calls_total[24h])))", "legendFormat": "{{user}}"}
+      ]
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Top 行业画像（方案生成）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 6, "x": 18, "y": 12},
+      "targets": [
+        {"expr": "topk(10, sum by (industry) (increase(cia_proposals_total[24h])))", "legendFormat": "{{industry}}"}
+      ]
+    },
+    {
+      "id": 10,
+      "type": "piechart",
+      "title": "LLM 调用占比（按用途）",
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+      "targets": [
+        {"expr": "sum by (operation) (increase(cia_llm_calls_total[24h]))", "legendFormat": "{{operation}}"}
+      ]
+    }
+  ]
+}

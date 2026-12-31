@@ -1,0 +1,57 @@
+# ---- 核心运行时（本地即可跑通全链路）----
+pydantic>=2.6
+pydantic-settings>=2.2
+PyYAML>=6.0
+openai>=1.30                # OpenAI 兼容客户端：同时对接 vLLM / DashScope(Qwen)
+python-pptx>=0.6.23         # PPT 渲染 + .pptx 输入解析（document_loader）
+pypdf>=4.0                  # PDF 文本抽取。PDF 是唯一无法用标准库解析的输入格式：
+                            # 字符是带坐标的绘图指令，还原阅读顺序必须靠版面算法。
+                            # 纯 Python 无编译依赖，装上不引入任何外部服务。
+jieba>=0.42.1               # 中文分词（BM25 检索用）
+numpy>=1.26
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+streamlit>=1.30
+httpx>=0.27
+requests>=2.31
+# 会话存储客户端。纯 Python、无重依赖，装上不代表必须有 Redis 服务——
+# session_store 连不上时照样降级本地内存。
+# 之前没装这个包，导致 _init_redis() 永远 ImportError、`REDIS_URL` 配了也没用，
+# "多实例会话共享"（spec 验收 14）在任何环境下都不可能成立。
+redis>=5.0
+
+# ---- 编排 ----
+langgraph>=0.2
+langchain-core>=0.2
+
+# ---- 测试 ----
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# ---- 可选：OCR（扫描件 PDF / 图片输入，见 core/ocr.py）----
+# 不装则 OCR_PROVIDER 自动落到 off：扫描件与图片会给出安装提示而非静默返回空文本。
+# 装了哪一档就用哪一档，代码不用改（OCR_PROVIDER=auto 自行探测）。
+#
+# pypdfium2>=4.30           # 扫描件 PDF 光栅化。纯 wheel 无系统依赖——
+#                           # pdf2image 要装 poppler 二进制，PyMuPDF 是 AGPL，都不合适。
+#                           # 只做图片输入不需要它。
+# paddlepaddle>=3.0         # PaddleOCR 的推理框架（CPU 版）
+# paddleocr>=3.7            # PP-OCRv6（3.7 起的默认模型）：纯文字识别
+# paddleocr[doc-parser]     # ↑ 的替代：追加 PP-StructureV3，版面分析 + 表格识别，
+#                           # 直接产出 Markdown 表格，接住 chunking「表格是原子块」那条规则。
+#                           # 需 Python≥3.9，体积明显更大。
+#
+# 国内装不动就走镜像：pip install -i https://pypi.tuna.tsinghua.edu.cn/simple paddleocr
+# 不用 PaddleOCR-VL：官方推荐 8GB+ 显存 + vLLM，会打掉"开发机零配置"这条哲学。
+
+# ---- 可选：生产环境组件（本地开发不装也能跑，见 core/config.py 的 provider 降级）----
+# pdfplumber>=0.11          # 装上后 PDF 走它而不是 pypdf：能把 PDF 里的表格抽成
+#                           # Markdown 表格（产品参数、报价单常以表格排版）。
+#                           # 依赖 pdfminer.six + Pillow，比 pypdf 重不少，故选装。
+# funasr>=1.1               # 本地 ASR（私有化）
+# pymilvus>=2.4             # 向量库
+# llama-index>=0.10         # 文档切片入库
+# FlagEmbedding>=1.2        # BGE-M3 / BGE-Reranker 本地推理
+# langfuse>=2.0             # 全链路追踪
+# ragas>=0.1                # 检索层评测

@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "total": 2,
+  "proposals": [
+    {
+      "proposal_id": "P-2026-001",
+      "customer": "华东某中成药厂（王经理）",
+      "sales": "陈晓宁",
+      "date": "2026-07-15",
+      "source_transcript": "模拟通话转写.md 样本1",
+      "cover": {
+        "title": "药品追溯码整托批量识别方案",
+        "customer_name": "华东某中成药厂",
+        "sales": "陈晓宁",
+        "date": "2026-07-15"
+      },
+      "need_understanding": {
+        "industry": "药品",
+        "scenario": "整托批量识别",
+        "barcode_types": [
+          "DataMatrix"
+        ],
+        "daily_volume": "旺季8000-10000盒/天",
+        "budget_range": "5-10万",
+        "decision_roles": [
+          "生产负责人(王经理)"
+        ],
+        "concerns": [
+          "识别速度(节拍30盒/分)",
+          "模糊码识别"
+        ],
+        "confidence": {
+          "industry": "明确",
+          "scenario": "明确",
+          "barcode_types": "推测",
+          "daily_volume": "明确",
+          "budget_range": "明确",
+          "concerns": "明确"
+        }
+      },
+      "product_config": {
+        "model": "M1 智能化标签核对系统（高拍仪）",
+        "quantity": "2 台",
+        "params": [
+          {
+            "k": "识别码制",
+            "v": "DataMatrix/QR/Code128/UDI",
+            "source": "产品知识库_模拟.md M1"
+          },
+          {
+            "k": "复核能力",
+            "v": "单标签/多标签/追溯码查询",
+            "source": "产品知识库_模拟.md M1"
+          },
+          {
+            "k": "追溯码数据库对接",
+            "v": "支持",
+            "source": "产品知识库_模拟.md M1"
+          }
+        ],
+        "match_reason": [
+          "整托批量识别场景匹配 M1 高拍仪免手持能力",
+          "多帧校验+模糊匹配应对印刷不良的码",
+          "追溯码数据库核验满足药品监管要求"
+        ]
+      },
+      "case_reference": {
+        "case": "CASE-2025-001 华东某药厂追溯码批量识别",
+        "effect": "识别效率提升8倍，错码漏码率从2.1%降至0.05%以下",
+        "source": "客户案例库_模拟.md 案例1",
+        "match_reason": "同为药品整托批量场景，客户规模（日产8000-10000盒）高度相似"
+      },
+      "value_summary": [
+        "追溯码识别效率提升8倍",
+        "错码漏码率降至0.05%以下",
+        "满足GSP监管要求"
+      ],
+      "next_steps": [
+        "安排样机试用",
+        "现场勘察产线节拍",
+        "商务报价（由销售确认）"
+      ],
+      "eval_expected": {
+        "content": 4.5,
+        "design": 4.0,
+        "coherence": 4.5,
+        "total": 4.3
+      }
+    },
+    {
+      "proposal_id": "P-2026-002",
+      "customer": "江苏某冲压件厂（孙工）",
+      "sales": "陈晓宁",
+      "date": "2026-07-16",
+      "source_transcript": "模拟通话转写.md 样本2",
+      "cover": {
+        "title": "汽配双标签复核防错贴方案",
+        "customer_name": "江苏某冲压件厂",
+        "sales": "陈晓宁",
+        "date": "2026-07-16"
+      },
+      "need_understanding": {
+        "industry": "汽车零部件",
+        "scenario": "多标签复核",
+        "barcode_types": [
+          "Code128",
+          "QR"
+        ],
+        "daily_volume": "两条线日产4000料盒",
+        "budget_range": "单台≤8000元",
+        "decision_roles": [
+          "技术负责人(李工)",
+          "采购(张姐)"
+        ],
+        "concerns": [
+          "防错贴",
+          "油污环境",
+          "双码识别"
+        ],
+        "confidence": {
+          "industry": "明确",
+          "scenario": "明确",
+          "barcode_types": "明确",
+          "daily_volume": "明确",
+          "budget_range": "明确",
+          "concerns": "明确"
+        }
+      },
+      "product_config": {
+        "model": "SR400 工业级多标签复核终端",
+        "quantity": "4 台（两条线各2台）",
+        "params": [
+          {
+            "k": "复核能力",
+            "v": "单次最多4个标签比对",
+            "source": "产品知识库_模拟.md SR400"
+          },
+          {
+            "k": "防护等级",
+            "v": "IP65",
+            "source": "产品知识库_模拟.md SR400"
+          },
+          {
+            "k": "识别码制",
+            "v": "DataMatrix/QR/Code128/PDF417",
+            "source": "产品知识库_模拟.md SR400"
+          }
+        ],
+        "match_reason": [
+          "双标签同步识别与比对能力匹配物料码+批次码复核",
+          "IP65防护+模糊匹配应对油污环境",
+          "防错贴逻辑直接解决客户投诉痛点"
+        ]
+      },
+      "case_reference": {
+        "case": "CASE-2025-002 江苏某汽配厂双标签复核",
+        "effect": "错贴率从1.5%降至0.02%，客户投诉年均12起降至0",
+        "source": "客户案例库_模拟.md 案例2",
+        "match_reason": "同为汽配多标签复核场景，油污环境相似"
+      },
+      "value_summary": [
+        "错贴率降至0.02%",
+        "复核效率提升3倍",
+        "油污环境稳定识别"
+      ],
+      "next_steps": [
+        "现场试用SR400样机",
+        "确认产线油污环境",
+        "商务报价（由销售确认）"
+      ],
+      "eval_expected": {
+        "content": 4.5,
+        "design": 4.0,
+        "coherence": 4.5,
+        "total": 4.3
+      }
+    }
+  ]
+}

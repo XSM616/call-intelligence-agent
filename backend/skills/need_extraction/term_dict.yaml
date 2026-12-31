@@ -1,0 +1,52 @@
+# 行业术语词典（ASR 转写后处理纠错，spec 5.1 第 4 步）
+#
+# 用途：FunASR 对「DataMatrix / UDI / 追溯码」这类中英混合行业术语识别不稳，
+# 转写后按本词典做音近/形近纠错，再喂给需求提取，避免 barcode_types 提取错。
+#
+# 结构：canonical（正确术语）-> variants（ASR 常见错写）
+# 匹配规则：按 variant 长度降序做最长优先替换，避免「一维」先于「一维码」被替换。
+#
+# 注意：variants 里不要放会误伤正常语句的短词（如单独的「码」），
+# 每次新增都要跑 tests/test_asr.py::test_term_correction_no_false_positive。
+
+terms:
+  - canonical: DataMatrix
+    variants: ["data matrix", 得他矩阵, 达特矩阵, 大特矩阵, 得塔矩阵, data metrix, datametrix, DM码, dm码]
+  - canonical: 追溯码
+    variants: [追溯马, 追塑码, 追朔码, 追素码, 追溯吗]
+  - canonical: 一维码
+    variants: [一尾码, 一位码, 一味码, 医维码]
+  - canonical: 二维码
+    variants: [二尾码, 二位码, 而维码]
+  - canonical: 扫描头
+    variants: [扫面头, 扫苗头, 扫描投, 扫瞄头]
+  - canonical: 产线节拍
+    variants: [产线节排, 产线节帕, 产线结拍, 产线接拍]
+  - canonical: UDI
+    variants: [U地爱, 优迪, 优地, U D I, 幼迪爱, 优地爱]
+  - canonical: Code128
+    variants: [扣的128, code一二八, Code一二八, 扣德128, 靠得128, code128]
+  - canonical: QR
+    variants: [酷儿码, Q R, 酷儿, qr码]
+  - canonical: PDF417
+    variants: [PDF四一七, pdf四一七]
+  - canonical: 高拍仪
+    variants: [高拍议, 高排仪, 高拍疑]
+  - canonical: 条码
+    variants: [跳码, 条马]
+  - canonical: 喷码
+    variants: [盆码, 喷马]
+  - canonical: 复核
+    variants: [复合核对, 覆核]
+  - canonical: 整托
+    variants: [整脱, 整驼, 正托]
+  - canonical: GSP
+    variants: [G S P, 计S P]
+  - canonical: EAN
+    variants: [E A N, 一AN]
+  - canonical: WMS
+    variants: [W M S, 打不liu MS]
+
+# 豁免：出现在这些上下文里时不做替换（防误伤）
+exemptions:
+  - "一维码扫描"   # 已正确，无需处理

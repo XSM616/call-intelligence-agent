@@ -1,0 +1,15 @@
+# 看板自动加载。provider 只声明"去哪个目录找 JSON"，
+# JSON 本身由 docker-compose 挂到 /var/lib/grafana/dashboards/。
+apiVersion: 1
+
+providers:
+  - name: call-intelligence-agent
+    orgId: 1
+    folder: 通话分析方案推荐 Agent
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

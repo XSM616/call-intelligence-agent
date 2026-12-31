@@ -1,0 +1,3231 @@
+# v1 test · 合成售前通话片段及参考标注。产品参考集合已按 kb v2 重标并经规则复核。
+
+- sample_id: T001
+  family: 冻干粉包装线光电位
+  tags:
+  - 硬约束
+  - 常规
+  transcript: '客户：冻干粉出我们药厂前要过一个小盒工位，盒上 DataMatrix。读头装支架，光电开关过来靠 IO 触发。
+
+    销售：调速的时候也要跟线跑？
+
+    客户：对，节拍同步。日产18000盒，宁工签了7.2万设备单，帮我把合同型号填了。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 产线嵌入识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日产18000盒
+    budget_range: 7.2万
+    decision_roles:
+    - 宁工
+    concerns:
+    - IO触发
+    - 节拍同步
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-001
+    pain: []
+  rationale: SR350 明示小盒喷码、支架、IO 和节拍同步。药厂案例 001 描述整托采集。（v1.1 复核：001 同为药厂出厂前的追溯码采集（含产线改造），可对标；D001/D011 的台面核验都认 001，口径统一。）（kb v2 复核 2026-11-20：；规则复核：新增固定式型号补漏：FX420、FX80）
+- sample_id: T002
+  family: 铝塑板补采
+  tags:
+  - 口语表达
+  - 信息缺失
+  transcript: '客户：药厂的铝塑板在灯下一片白，板上那个小 DataMatrix 得来回斜好几次才读得出。我们就在返工台一板读一次。
+
+    销售：需要改灯还是先试一把手持的？
+
+    客户：先借一把试试强反光条件。线速、钱和批量我现在都答不了。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 强反光
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点E3
+  rationale: 金属面反光对应 E3，可试有红外定位的制造业手持机。业务是补读单码。
+- sample_id: T003
+  family: 医院代问药厂
+  tags:
+  - 销售干扰
+  - 数量口径
+  transcript: '销售：这是医院药房用来拆零卖药的项目吧？上次他们说一天五千盒。
+
+    客户：医院是收货方，采购方是我们制药厂。一天75托出厂，托上的药盒 QR 要成批采集。五千盒别写，是医院库存。
+
+    销售：项目是两地一起采购吗？
+
+    客户：只算厂里打托这端，预算9万，正在把两套整托方案报价放一起比。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 整托批量识别
+    barcode_types:
+    - QR
+    daily_volume: 日均75托
+    budget_range: 9万
+    decision_roles: []
+    concerns:
+    - 整托采集
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - SR550
+    - M1
+    case:
+    - CASE-2025-001
+    pain: []
+  rationale: 001 记录药厂整托追溯采集及 M1、SR550 组合。物流专用设备没有同等的药厂案例依据。（v1.1 复核：选型速查「整托批量识别 → SR300C、SR300-W40」是知识库点名的首选，SR300C 型号页明写整托批量扫描。）
+- sample_id: T004
+  family: 药盒密封遮挡
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '销售：上次电话断了，我只记下是制药厂的整托。先说说货到现场时是什么状态？
+
+    客户：已封好的纸箱，箱子一层一层码好，要点出里面每盒的 DataMatrix。
+
+    销售：扫码时能拆上面一层，或者在箱壁留侧窗吗？
+
+    客户：都不许。出厂封条动了质量部就不认。
+
+    销售：那箱外有跟内盒预先关联的码，可以查清单？
+
+    客户：没有外箱关联码，整托到库那一刻才开始接手。
+
+    销售：所以每个码都在不透明纸板后面。
+
+    客户：对。还在了解可行性，你就告诉我有没有隔箱直接读里面每一盒的。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 整托批量识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 隔箱读取
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 功能说明写明完全遮挡超出视觉识别能力，常规整托案例不足以证明隔箱读取。
+- sample_id: T005
+  family: 汽配物料装箱防错
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '销售：之前寄的两种周转卡，实际要怎么拦错？
+
+    客户：汽配的齿轮分两种热处理批次，工单是 Code128，料盒是 QR，把不是一批的拦在出站前。日均1750料盒。
+
+    客户：屈工是签字人，3.6万采购款批下来了，定这周办合同。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: 日均1750料盒
+    budget_range: 3.6万
+    decision_roles:
+    - 屈工
+    concerns:
+    - 防错贴
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-002
+    pain: []
+  rationale: 汽配物料与批次比对有案例 002，量化痛点 7 仍为占位。
+- sample_id: T006
+  family: 汽配物料装箱防错
+  tags:
+  - 销售干扰
+  - 客户更正
+  transcript: '销售：说好整托扫 QR，我把那页方案带过去？
+
+    客户：改需求了。我们汽配包装工位只对一下齿轮筐的 DataMatrix 和随工单 Code128。签子老贴歪，比错得报警。
+
+    销售：那原来托盘组的十万能不能沿用？
+
+    客户：不通用，钱没批。闵工负责比选，已经拿到青栎牌样机，要在同一个工位盲测。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 多标签复核
+    barcode_types:
+    - DataMatrix
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 闵工
+    concerns:
+    - 贴歪识别
+    - 防错贴
+    competitors:
+    - 青栎牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-002
+    pain: []
+  rationale: 码制、预算和任务取本期工单。两款均有多标签判别及偏移补偿的资料。
+- sample_id: T007
+  family: 汽配返修工位防护
+  tags:
+  - 硬约束
+  - 否定需求
+  transcript: '客户：我们是汽车轴承厂，一次只读轴承盒上的 QR。铣削液粘上去，一班中途还要整机拿水冲。
+
+    销售：放桌上，下班用干布擦就够了吗？
+
+    客户：真不行，作业要求写了整机可水洗。先发防护参数，我得弄明白再报需求。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 可水洗
+    - 油污环境
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300DP
+    case: []
+    pain:
+    - 痛点E2
+  rationale: SR300DP 明载可水洗，E2 涵盖油污。汽配案例 005 涉及磨损码，未记载工位冲洗。
+- sample_id: T008
+  family: 手持表面光斑
+  tags:
+  - 客户更正
+  - 口语表达
+  transcript: '客户：我们做车用镀铬饰条，用手持的扫 DataMatrix，正对着就白花花，斜着才有影子。
+
+    销售：上次你说背光看不清，要上补光灯？
+
+    客户：我后来关了顶灯试，反倒好读，是反光。试验这批日均920件，姚工看样机结果再选。
+
+    销售：有没有两家同批试？我怕样件拿错，结果对不上。
+
+    客户：返工台自己留两套，另一套给溪汀牌。姚工会看两台对着同批件的表现，选一款。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均920件
+    budget_range: null
+    decision_roles:
+    - 姚工
+    concerns:
+    - 强反光
+    competitors:
+    - 溪汀牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点E3
+  rationale: E3 针对强反光，红外辅助手持机可试。005 是磨损码，012 的电芯案例属于另一行业。
+- sample_id: T009
+  family: 汽配物料装箱防错
+  tags:
+  - 硬约束
+  - 常规
+  transcript: '客户：汽车缸体打箱，一件有三张 PDF417，箱上再贴一个 QR。客户要求四张标签同一幅画面比，分两次不收。
+
+    销售：有节拍和预算吗？
+
+    客户：日产1300箱，批了6.2万做选型，现在并排看两家的录像，等终端四张都读出来再谈。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 多标签复核
+    barcode_types:
+    - PDF417
+    - QR
+    daily_volume: 日产1300箱
+    budget_range: 6.2万
+    decision_roles: []
+    concerns:
+    - 四标签同读
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-002
+    pain: []
+  rationale: 四码能力有明确上限记录的候选为 SR400、SR550。002 可对标汽配防错贴，不能据此证明其案例用了四码。
+- sample_id: T010
+  family: 食品内外包装复核
+  tags:
+  - 术语噪声
+  - 常规
+  transcript: '客户：米饼小袋上是酷儿码，箱外扣的128。装箱台两张标签一块照过，品种一致才能回传 W M S。
+
+    销售：大米袋出货量也算在内吗？
+
+    客户：只做米饼，一天880箱。设备费3.2万已经走完审批，等你发合同。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: 日均880箱
+    budget_range: 3.2万
+    decision_roles: []
+    concerns:
+    - 内外一致
+    - 回传WMS
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-007
+    pain: []
+  rationale: 口语转写对应 QR、Code128。食品内袋外箱核对并回传 WMS 有直接案例 007。（kb v2 重标 2026-11-20：支持多标签同时识别和核对，且能覆盖客户的码制需求（QR、Code128），适用于食品饮料行业的多标签复核场景。）
+- sample_id: T011
+  family: 食品内外包装复核
+  tags:
+  - 客户更正
+  - 否定需求
+  transcript: '客户：我说错来料号了，上午发的是上批的 Code128。这批内袋是 EAN，外箱是 QR，少一张都不能放行。
+
+    销售：那一天一万袋是这条线的数？
+
+    客户：那是我们米饼工厂的总量，装箱这一组还没有单独报。蔡经理负责比选，他拿了桑榆牌的设备跟你们比漏贴检出。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 多标签复核
+    barcode_types:
+    - EAN
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 蔡经理
+    concerns:
+    - 防漏贴
+    competitors:
+    - 桑榆牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-007
+    pain: []
+  rationale: 以当前批次的两种码为准。全厂量不回填到未统计的工位。（kb v2 重标 2026-11-20：客户需要进行多标签复核，且码制为EAN和QR。SR400和SR550均支持批量扫描及所需码制，并具备防漏贴能力。）
+- sample_id: T012
+  family: 温差与冷库交接
+  tags:
+  - 口语表达
+  - 信息缺失
+  transcript: '客户：速冻点心在我们厂库门收货，日均470箱，每箱一个 Code128。车从冷库推出来，扫码窗口上会蒙一层雾。
+
+    销售：需要承诺多少度以下也能读？
+
+    客户：还没有温标，想借仓库用的机器到门口试，看看结露时怎么处理。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 出入库识别
+    barcode_types:
+    - Code128
+    daily_volume: 日均470箱
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 低温结露
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR100-S8
+    - SR300-W40
+    case: []
+    pain:
+    - 痛点E4
+  rationale: 仓库出入库手持机是待试候选，E4 有低温结露记录，不能写成已验证的低温性能。
+- sample_id: T013
+  family: 物流外露码整托调拨
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：我们电商转运仓，一个板上拼几十件，面单一维码和退件 QR 都朝外。叉车一停，希望人围一圈就能把整托扫掉。
+
+    销售：具体算件数还是板数？
+
+    客户：日均115托。瞿经理验收，预算8.5万，要先拿最乱的三板试试能不能同时采到。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 整托批量识别
+    barcode_types:
+    - 一维码
+    - QR
+    daily_volume: 日均115托
+    budget_range: 8.5万
+    decision_roles:
+    - 瞿经理
+    concerns:
+    - 整托采集
+    - 多码同读
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - M1
+    case:
+    - CASE-2025-004
+    pain: []
+  rationale: 物流整托双码对应选型表及案例 004。客户没有提到面单损坏或人工补录等量化痛点。（kb v2 重标 2026-11-20：M1 和 SR300C 均支持整托批量识别，适用于电商物流场景中的多码同读需求。；规则复核：未变型号不因重标删除：保留 SR300-W40）
+- sample_id: T014
+  family: 物流外露码整托调拨
+  tags:
+  - 术语噪声
+  - 客户更正
+  transcript: '销售：交接清单写了六十四个箱，要逐箱点？
+
+    客户：语音记错了，是整脱，一天六十四托。我们快递中转场换了托笼，酷儿码绕着托面朝不同方向贴。
+
+    客户：我们在比两种批扫方案，只想看不同朝向能否一次带过去。单箱那项划掉。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 整托批量识别
+    barcode_types:
+    - QR
+    daily_volume: 日均64托
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 多方向识别
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - M1
+    case:
+    - CASE-2025-004
+    pain: []
+  rationale: 整脱和酷儿码分别指整托和 QR，数量单位取客户纠正值。（kb v2 重标 2026-11-20：客户需要整托批量识别且二维码朝向不同，M1和SR300C均支持整托批量识别及多方向适配。；规则复核：未变型号不因重标删除：保留 SR300-W40）
+- sample_id: T015
+  family: 破损面单异常台
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：我们做快递的，雨天退件那个 Code128 被蹭掉一角，异常台一件件扫。每天560件进这个台。
+
+    销售：工人碰到坏码怎么处理？
+
+    客户：先读三遍再手敲，一件能耗半天劲，补录还有人工费。2.2万先跑一个异常台试验，看补录降多少。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: 日均560件
+    budget_range: 2.2万
+    decision_roles: []
+    concerns:
+    - 污损码识别
+    - 减少补录
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR100-S8
+    - SR300-W40
+    - SR300C
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点1
+    - 痛点2
+    - 痛点3
+  rationale: 水损、人工处理成本及时间损失分别对应痛点 1、2、3。物流型号和便携机有模糊匹配依据。（v1.1 复核：功能速查「标签磨损/沾油/褶皱扫不上 → 模糊匹配纠错 → 首选 SR300DP、SR550」，与 T079 口径一致。）
+- sample_id: T016
+  family: 破损面单异常台
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '客户：包裹退回快递站，有的 Code128 那整块面单都撕掉了。人工查单还要额外付费，想问机器能不能只看空白纸还原原始单号。
+
+    销售：可以从订单数据库拿个参考号吗？
+
+    客户：这批没有第二个号，库也不给访问，就问空白纸能不能读。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 还原被撕毁的单号
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain:
+    - 痛点1
+    - 痛点2
+  rationale: 无码且无旁证超出模糊纠错边界。快递面单损坏与人工查询成本仍有痛点 1、2 可引。
+- sample_id: T017
+  family: 快递逐件装卸
+  tags:
+  - 术语噪声
+  - 硬约束
+  transcript: '客户：我们快递装车口逐件出库，一天2100件，码是 PDF四一七。雨棚里读头至少得 IP65，瞄远处的货位贴纸时想有红外辅助定位。
+
+    销售：对方案有上限吗？
+
+    客户：五万。现在拿两款物流手持对比，防护等级写不清的不进比选。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均2100件
+    budget_range: 5万
+    decision_roles: []
+    concerns:
+    - 防尘防水
+    - 货位定位
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300DP
+    case: []
+    pain: []
+  rationale: W40 具备所需码制、防护、红外与物流定位。未提实际面单损坏，雨棚本身不足以引用损坏率。（v1.1 复核：PDF417 + ≥IP65 + 红外辅助定位三条硬约束，SR300DP（IP67）、SR550（IP67）同样满足，与 T045 口径一致。）（kb v2 复核 2026-11-20：；规则复核：硬约束「红外辅助定位」：知识库原文不支持，移除 SR550）
+- sample_id: T018
+  family: 快递质量统计查询
+  tags:
+  - 领域外
+  - 销售干扰
+  transcript: '客户：我在快递运营部。领导退回我一张表，说客户申诉率要写清行业口径，不能直接拿我们网点当全国。
+
+    销售：你是在评估异常件扫码机么？
+
+    客户：没有设备项目，我现在只想弄懂申诉统计口径。
+
+    销售：要我发个分拨提速的项目作参考吗？
+
+    客户：也不用。只把能对标申诉率的数据材料给我就好。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 申诉率统计
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain:
+    - 痛点5
+  rationale: 库内痛点 5 专门记录申诉统计，可返回作材料线索。客户没有提出设备或设备实施案例需求。
+- sample_id: T019
+  family: 植入包跟台登记
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：我们是做植入器械的，跟台的人从无菌包外扫一次 DataMatrix 录批号，另一只手要拿记录本。
+
+    销售：上次表里写的380是每天吗？
+
+    客户：那是十个工作日合计，确认日均38包。预算2.1万，滕工负责试用，先看单手操作行不行。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均38包
+    budget_range: 2.1万
+    decision_roles:
+    - 滕工
+    concerns:
+    - 单手操作
+    - 批号记录
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case:
+    - CASE-2025-010
+    pain:
+    - 痛点13
+  rationale: 010 明载便携机单手跟台场景，痛点 13 是跟台手写转录。采购未提出 UDI 合规改造。
+- sample_id: T020
+  family: 植入包跟台登记
+  tags:
+  - 术语噪声
+  - 客户更正
+  transcript: '客户：我在器械公司的跟台组。单子上写错了，是扣德128，不是 QR。想把植入物批号扫进随台记录，别再抄。
+
+    销售：工作台旁边给您装台式的？
+
+    客户：人跟着器械包走，要轻便，拿手里读一个码就行。我们正在比两家的重量。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 减少手写
+    - 轻便
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case:
+    - CASE-2025-010
+    pain:
+    - 痛点13
+  rationale: 当前需求是跟台轻便单码采集，手写记录痛点与案例 010 直接对应。
+- sample_id: T021
+  family: 无菌盒复用配对
+  tags:
+  - 口语表达
+  - 客户更正
+  transcript: '客户：医疗器械周转有一批可复用的盒，盒盖与盒身各一张 QR，同框核编号，看盖子有没有拿错。
+
+    销售：我记得试点是一日两千组？
+
+    客户：那是清洗车间全量。我们试点这排日均210组，预算3万，先跑满一个周转周期看看。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    daily_volume: 日均210组
+    budget_range: 3万
+    decision_roles: []
+    concerns:
+    - 配对防错
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain: []
+  rationale: 标签一致性可由多标签终端或台式核对系统完成，器械案例库未记载盒盖配对。（kb v2 重标 2026-11-20：两款设备均支持多标签同时识别，适用于医疗器械场景中的盒盖与盒身QR码配对核验，且预算范围内）
+- sample_id: T022
+  family: 药品近效期盘拣
+  tags:
+  - 常规
+  - 信息缺失
+  transcript: '客户：我们是医药批发仓。拣货时一张 Code128 品规签和一张 QR 效期签要比对，先到期的先走，不然积到过期。
+
+    销售：预算和作业量有大数吗？
+
+    客户：日均拣340箱，这个岗最多2万。目前我先了解下怎么把那两张签一块读。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: 日均340箱
+    budget_range: 2万
+    decision_roles: []
+    concerns:
+    - 效期核对
+    - 近效期管理
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain:
+    - 痛点11
+  rationale: 同时核对两张签，痛点 11 描述近效期漏拣。药品到货验真案例不含该工序。（v1.1 复核：拣货是移动作业，桌面高拍仪 M1 不适用（与 D002「移动作业排除桌面 M1」一致）。）
+- sample_id: T023
+  family: 温差与冷库交接
+  tags:
+  - 否定需求
+  - 信息缺失
+  transcript: '客户：做药品配送的，冷库周转箱退回来，我们在月台一箱扫一个 QR。冷库进进出出手持的窗口结露。
+
+    销售：是要做批号效期管理还是逐盒验收？
+
+    客户：两个都不做，只记空箱。想借台库房手持测测温差影响。日量这会儿没法给。
+
+    销售：得提前约哪家设备一起测？
+
+    客户：松湾牌也借来一把。我先摸清两把在温差下各是什么情况，再讨论选谁。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 低温结露
+    competitors:
+    - 松湾牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR100-S8
+    - SR300-W40
+    case: []
+    pain:
+    - 痛点E4
+  rationale: 周转箱是资产登记，既无药品逐盒验收也无近效期，通用环境 E4 可引用。
+- sample_id: T024
+  family: 药柜温度记录
+  tags:
+  - 无匹配
+  - 销售干扰
+  transcript: '客户：我们是连锁药店，这回想借温度记录仪，做两周冷柜温度连续记录。
+
+    销售：冷柜结露时那种扫码枪也有现成案例。
+
+    客户：我们没遇着读码问题。只做温度记录，过一遍试验再决定买不买。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 温度记录
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 冷柜是场所，设备需求是温度记录，客户没有提出标签识别或结露读码问题。
+- sample_id: T025
+  family: 化工桶品名批次比对
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：我们精细化工库两种溶剂桶长得一样，发货时经常要掀开缠膜盯半天。桶上的 Code128 跟出货单 QR 要一起核批次。
+
+    销售：您想找谁定测试口径？
+
+    客户：朱工管技术验收，黎经理签采购，两位都要过。一期日均860桶，预算四到六万。
+
+    销售：先直接开采购合同？
+
+    客户：先让我们拿一对贴串的桶试，机器能拦下来再立项。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: 日均860桶
+    budget_range: 4-6万
+    decision_roles:
+    - 朱工
+    - 黎经理
+    concerns:
+    - 防错发
+    - 批次核对
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-013
+    pain:
+    - 痛点18
+  rationale: 013 为同工序品名和批次比对，18 是化工错发风险。两位实际参与人均计入画像。
+- sample_id: T026
+  family: 化工桶品名批次比对
+  tags:
+  - 客户更正
+  - 术语噪声
+  transcript: '销售：上一版方案里外桶都是 Code128，整套一万一？
+
+    客户：换桶签了。我们化工仓桶身是 PDF四一七，发运卡是酷儿码，要把品名对上。装卸时油把桶签糊了，扫错经常退货。
+
+    销售：财务一共批了多少？
+
+    客户：一台上限1.1万，总数没定。瞿工负责比选，两家要拿同一批油桶做对照。
+
+    销售：有一家我记成旧标签供应商了，样机是谁的？
+
+    客户：标签印厂不参评，是荻舟牌的设备跟你们比。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 多标签复核
+    barcode_types:
+    - PDF417
+    - QR
+    daily_volume: null
+    budget_range: 1.1万/台
+    decision_roles:
+    - 瞿工
+    concerns:
+    - 品名核对
+    - 油污环境
+    competitors:
+    - 荻舟牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case:
+    - CASE-2025-013
+    pain:
+    - 痛点18
+    - 痛点19
+    - 痛点E2
+  rationale: 油污、品名错发分别对应 19/E2 和 18，预算保留单台口径，两个新码制覆盖旧版。（kb v2 重标 2026-11-20：SR300DP 适用于油污环境，支持 PDF417 和 QR 码；SR550 支持全码制（含 PDF417 和 QR），具备 OCR 字符识别能力，适合品名核对。）
+- sample_id: T027
+  family: 灌桶前光电抓拍
+  tags:
+  - 硬约束
+  - 信息缺失
+  transcript: '客户：我在化工厂帮灌装线选一个读头。桶进工位时光电开关给 IO 信号，要固定安装，只读一个 Code128。
+
+    销售：是要跟发运单比品名，或者有油污吗？
+
+    客户：两个都没有。这里是干净空桶试验段，拿样机接线跑一下再定，经费和量先空着。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 产线嵌入识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - IO触发
+    - 固定安装
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case: []
+    pain: []
+  rationale: 固定 IO 输入有明确产品依据。化工出库复核案例及两项化工痛点均缺少本段描述的现象。（kb v2 重标 2026-11-20：客户需要固定安装且支持IO触发的读码设备，这三款产品均符合要求。）
+- sample_id: T028
+  family: 树脂样桶窄码
+  tags:
+  - 硬约束
+  - 销售干扰
+  transcript: '销售：化工桶一般都用普通二维码，要不按 QR 报？
+
+    客户：我们树脂试样流转的签是汉信码。只收型号页明确写了能手持识别汉信码的，别拿 QR 代替。
+
+    客户：现在只是技术摸底，没谈预算，也没决定日量。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 单标签识别
+    barcode_types:
+    - 汉信码
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 手持识别汉信码
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR550
+    case: []
+    pain: []
+  rationale: 九个型号中只有 SR550 的码制参数明确列汉信码。
+- sample_id: T029
+  family: 日化全量采集查窜货
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：洗衣液经销商老是跨区倒货，靠抽检抓不到。要在灌装线固定读每一瓶 QR，当天就能追这瓶往哪区发。
+
+    销售：改造按几条线排？
+
+    客户：先上一条，日产52000瓶。贺经理批了9.5万并指定这个月下单，请发合同。
+
+    销售：渠道那边能不能接受每箱抽一瓶？这会省不少工位改造。
+
+    客户：单瓶在外地货架上就可能被举报，抽一瓶根本不知道剩下的发哪儿。采购单写的是每瓶都留记录。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 防窜货溯源
+    barcode_types:
+    - QR
+    daily_volume: 日产52000瓶
+    budget_range: 9.5万
+    decision_roles:
+    - 贺经理
+    concerns:
+    - 全量采集
+    - 查跨区流货
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR350
+    case:
+    - CASE-2025-014
+    pain:
+    - 痛点20
+  rationale: 线体全量采集直接对应 SR350、014 与痛点 20。
+- sample_id: T030
+  family: 日化全量采集查窜货
+  tags:
+  - 销售干扰
+  - 数量口径
+  transcript: '销售：发来的截图上写了三条线日产十万瓶，预算八万。按这个报追溯改造？
+
+    客户：十万是园区，八万是隔壁车间的。我们洗护厂这条线日产27000瓶，预算还没批。区代倒货那事老板盯得紧，必须在线把瓶身 Code128 每瓶都采。
+
+    销售：有没有现成标杆供我们对照？
+
+    客户：正在用芦川牌和岸松牌的录像比谁能连续采，两家都在比选名单里。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 防窜货溯源
+    barcode_types:
+    - Code128
+    daily_volume: 日产27000瓶
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 全量采集
+    - 查跨区流货
+    competitors:
+    - 芦川牌
+    - 岸松牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR350
+    case:
+    - CASE-2025-014
+    pain:
+    - 痛点20
+  rationale: 量与预算限定本车间。两家明确参与比选。线端防窜货的直接证据为 014、20。
+- sample_id: T031
+  family: 日化组合装绑定
+  tags:
+  - 客户更正
+  - 口语表达
+  transcript: '客户：面霜礼盒两瓶正装加一张套装签，三个号一起绑。开始说三种码是我多算了，瓶上 EAN，套签 QR。
+
+    销售：基础盘有多大？
+
+    客户：一天1600套，预算两到三万。章工负责试，给他几盒缺了一瓶的，他看能不能发现漏装。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 多标签复核
+    barcode_types:
+    - EAN
+    - QR
+    daily_volume: 日均1600套
+    budget_range: 2-3万
+    decision_roles:
+    - 章工
+    concerns:
+    - 组合绑定
+    - 防漏装
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain:
+    - 痛点21
+  rationale: 客户更正的是码制数量，组合装关系对应痛点 21，日化灌装防窜货案例不覆盖促销配盒。（kb v2 重标 2026-11-20：客户需要多标签复核（防错贴）功能，且预算在2-3万范围内，SR400和SR550均支持批量扫描并同时读取多张标签。）
+- sample_id: T032
+  family: 香皂覆膜反光
+  tags:
+  - 常规
+  - 信息缺失
+  transcript: '客户：做香皂的，巡检员走着抽盒子，膜一亮就照得 DataMatrix 发白，得找块纸挡住才读得到。
+
+    销售：想固定照个位置还是换手持的？
+
+    客户：巡检得走，收一份手持的资料就行，我刚开始了解。不涉及经销商流向。
+
+    销售：我寄一份日化灌装线的方案会不会比较直观？
+
+    客户：新线是另外的事。我把反光的膜寄给你，这次就想知道巡检拿手里能不能对准。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 强反光
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点E3
+  rationale: 强反光对应 E3，面向制造场景的红外手持机可试。案例 014 的批量防窜货任务不同。
+- sample_id: T033
+  family: 口红盒窗口偏移
+  tags:
+  - 口语表达
+  - 硬约束
+  transcript: '客户：我们化妆品厂的小盒印刷切版后，Code128 左右跑位，每次巡线拿手持扫一个。规格要明确带内容偏移补偿。
+
+    销售：要不要做内外盒的两码绑定？
+
+    客户：不做。日产7400盒，手持单价上限1.7万，我把两家规格表放一起比。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: 日产7400盒
+    budget_range: 1.7万/台
+    decision_roles: []
+    concerns:
+    - 内容偏移补偿
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR300DP
+    case: []
+    pain: []
+  rationale: 四个候选的功能说明均记有内容偏移补偿。码仍可见且只是位置变化，没有环境痛点依据。（kb v2 重标 2026-11-20：客户需要单标签识别，且要求内容偏移补偿。SR300-S10和SR400均支持Code128码制，并具备内容偏移补偿功能。；规则复核：未变型号不因重标删除：保留 SR300DP；硬约束「内容偏移补偿」：知识库原文不支持，移除 SR400）
+- sample_id: T034
+  family: 家电部件保修配档
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：冰箱离厂时机身是 Code128，压缩机是 QR。售后老查不到原装件，想同一画面绑好，保修时一查就有。
+
+    销售：听说整个厂一天四千多台？
+
+    客户：试的那条是日产1150台，6.7万批作试点。沈工做设备验收，要拿十台历史保修单来倒查。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: 日产1150台
+    budget_range: 6.7万
+    decision_roles:
+    - 沈工
+    concerns:
+    - 部件归属
+    - 保修追溯
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-015
+    pain:
+    - 痛点22
+  rationale: 整机与关键件对档吻合案例 015 和痛点 22。生产量只计试点线。
+- sample_id: T035
+  family: 家电部件保修配档
+  tags:
+  - 客户更正
+  - 数量口径
+  transcript: '销售：昨天记的是整机一维码，电机二维码，全厂四万。
+
+    客户：那是旧款冰箱；换版后机身跟压缩机都是 QR，还是两张一起核。返修班日均230台，每条线能花4万，现在批了一条。
+
+    客户：孔经理是售后预算签字人，已批，让你给这条返修线走采购。以后保修得能查到归属。
+
+    销售：四万这笔能往老冰箱售后库挪吗？那边也想用。
+
+    客户：财务按线下预算，不能挪。今年只批新版的这条线，你先把新版的采购条款给我。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    daily_volume: 日均230台
+    budget_range: 4万/线
+    decision_roles:
+    - 孔经理
+    concerns:
+    - 保修追溯
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-015
+    pain:
+    - 痛点22
+  rationale: 两张标识同为 QR，码制去重。每线额度保留单位。015/22 可对标部件归属。
+- sample_id: T036
+  family: 家电部件保修配档
+  tags:
+  - 口语表达
+  - 销售干扰
+  transcript: '销售：售后站想采购，是不是拿快递单号查电视发哪了？
+
+    客户：不是。我们电视事业部做换板，替换主板 DataMatrix 跟机身 QR 一起读，新板归到这台电视上，得留下更换记录。
+
+    销售：谁来评样？
+
+    客户：陶工做技术验证，蓝经理批钱；他俩都得过。在售后站先试一周，过几天才知道工单数。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 多标签复核
+    barcode_types:
+    - DataMatrix
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 陶工
+    - 蓝经理
+    concerns:
+    - 更换记录
+    - 部件归属
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-015
+    pain:
+    - 痛点22
+  rationale: 采购方及对象均属家电，配对的业务依据为 015/22，工单数没有给出。
+- sample_id: T037
+  family: 小家电转运区用汉信码
+  tags:
+  - 硬约束
+  - 数量口径
+  transcript: '客户：我们做小家电，区域库出货按箱扫汉信码，必须移动作业。一天680箱。
+
+    销售：设备费2.3万是库区总包价吗？
+
+    客户：每台上限2.3万，董事会已经同意采购。技术参数得列汉信码，给合同型号吧。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 出入库识别
+    barcode_types:
+    - 汉信码
+    daily_volume: 日均680箱
+    budget_range: 2.3万/台
+    decision_roles: []
+    concerns:
+    - 手持识别汉信码
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR550
+    case: []
+    pain: []
+  rationale: SR550 明示汉信码和手持形态，整机部件绑定案例不对应按箱出库。
+- sample_id: T038
+  family: 铝壳电芯打标读回
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：我们做方形电芯，铝壳上的 DataMatrix 正着看一团光，手持扫完得再扭一下，重扫太多。
+
+    销售：是电芯往模组里绑定时的问题吗？
+
+    客户：还没到模组，一只读一个。日产19600只。傅工负责试验，7.8万先做一个工位。
+
+    销售：准备用新码还是上周没扫过的那批？
+
+    客户：就用堆在返工架上的那批，否则验不出效果。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日产19600只
+    budget_range: 7.8万
+    decision_roles:
+    - 傅工
+    concerns:
+    - 强反光
+    - 减少重扫
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case:
+    - CASE-2025-012
+    pain:
+    - 痛点16
+    - 痛点E3
+  rationale: 电芯金属面有直接案例 012 及行业痛点 16，E3 是通用反光数据。读码候选具红外能力。
+- sample_id: T039
+  family: 铝壳电芯打标读回
+  tags:
+  - 术语噪声
+  - 客户更正
+  transcript: '销售：说是铝壳反光，要加红外？
+
+    客户：这批电芯套了哑光套，那个判断撤掉。架子背面太暗了，拿到台灯下得塔矩阵就好读。是手持逐只读。
+
+    销售：那还按两班一万八写？
+
+    客户：实际日均8900只。我们正在把两台手持放同一个暗工位比，预算没下来。
+
+    销售：另一台是你们旧设备还是另外一家参与选型的？
+
+    客户：是苇川牌送来参评的手持机，两台轮流进暗架，班组不知道手里拿的是谁家的。
+
+    销售：明白，试样是在生产线上拿，还是从返工区提？
+
+    客户：只从这个背光位抽。同一只换手持复扫，别拿不同亮度的架子比。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均8900只
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 暗光环境
+    competitors:
+    - 苇川牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR300-W40
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点E1
+  rationale: 最后确认的失败原因是照度，引用 E1。电芯案例 012 的反光与层级绑定不能解释当前问题。（v1.1 复核：功能速查「车间太暗/背光 → 高亮补光 → 首选 SR300-W40、SR550」，W40 不应被排除。）
+- sample_id: T040
+  family: 电池模组层级绑定
+  tags:
+  - 口语表达
+  - 常规
+  transcript: '客户：动力电池装 PACK，模组上三个 QR 要挂到壳体那个 Code128 名下，扫一次看四个是不是这一套。
+
+    销售：错了要怎样？
+
+    客户：不能放行，小组之前发生过串绑。日产340组，尹工批了8万设备款，发合同走采购。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    - Code128
+    daily_volume: 日产340组
+    budget_range: 8万
+    decision_roles:
+    - 尹工
+    concerns:
+    - 层级绑定
+    - 防错绑
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-012
+    pain:
+    - 痛点17
+  rationale: 同画面四码和模组归属有产品能力依据，案例 012 和痛点 17 均记载层级绑定。
+- sample_id: T041
+  family: 电池模组层级绑定
+  tags:
+  - 销售干扰
+  - 口语表达
+  transcript: '销售：整车厂要绑 VIN，我拿一份安全带案例就能说明白。
+
+    客户：这段在电池包厂，不碰整车 VIN。返工拆掉旧模组后，要扫新模组和 PACK 两个 DataMatrix 重新绑定，别把上次的关系留下。
+
+    销售：谁决定上不上？
+
+    客户：陆经理看试用记录，现场拿四个返工包做演练。预算五到七万，日量没统计。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 多标签复核
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: 5-7万
+    decision_roles:
+    - 陆经理
+    concerns:
+    - 返工解绑后重绑
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-012
+    pain:
+    - 痛点17
+  rationale: 目标是电池两层重新绑定，012 和 17 可对标层级关系。四个演练包不构成日量。
+- sample_id: T042
+  family: 电池防短路检测
+  tags:
+  - 无匹配
+  - 销售干扰
+  transcript: '客户：动力电池返工站想引一套电性能测试工装，复测有没有短路，预算12万。
+
+    销售：仪器的编号需要扫描绑定吧？
+
+    客户：绑定有人管，这12万整笔用来测电，不采购读码头。先用我们这批异常件验证测试工装。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: 12万
+    decision_roles: []
+    concerns:
+    - 电性能测试
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 采购目标是电性能测试，序列号和层级绑定均为销售假设。
+- sample_id: T043
+  family: 烟草月台与库房点货
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：卷烟配送早班出库，把条包的 Code128 逐件采下来，慢的时候整排车等着发。日均10400件。
+
+    销售：能不能换成整板扫描？
+
+    客户：每件还要过机分拣，只考虑手持连续扫。宗经理负责验收，5.8万留给一个班试，先看队伍能不能缩短。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 出入库识别
+    barcode_types:
+    - Code128
+    daily_volume: 日均10400件
+    budget_range: 5.8万
+    decision_roles:
+    - 宗经理
+    concerns:
+    - 出库节拍
+    - 连续扫码
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-S10
+    case:
+    - CASE-2025-011
+    pain:
+    - 痛点14
+  rationale: 逐件出库节拍对应案例 011 和痛点 14。案例所用 SR300-S10 明示连续扫码。
+- sample_id: T044
+  family: 烟草月台与库房点货
+  tags:
+  - 术语噪声
+  - 否定需求
+  transcript: '销售：是烟草条包扫描太慢要加速？
+
+    客户：这回速度够了。卷烟库出库扫扣德128，月台上粉尘钻进按键，机器又常从腰间掉下去，想比一比加固款。
+
+    销售：是两千件一天的那个班吗？
+
+    客户：我接的是所有班的维修报障，日件量没有；我们正在比两款手持的防尘和抗摔。
+
+    销售：两款手持大概是什么？
+
+    客户：你们一款，另一家叫雁禾牌。旧机器返修那几台就别放到比选名单里。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 出入库识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 防尘
+    - 抗摔
+    competitors:
+    - 雁禾牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300DP
+    case:
+    - CASE-2025-011
+    pain:
+    - 痛点15
+  rationale: 011 的加固终端解决粉尘故障，行业痛点 15 对应设备进灰，E2 的标签脏污未出现。（kb v2 重标 2026-11-20：SR300DP 为工业加固型，适合油污、粉尘环境，并具备1.5m跌落抗摔性能，满足客户对防尘和抗摔的需求。）
+- sample_id: T045
+  family: 烟草稽核条包工位
+  tags:
+  - 口语表达
+  - 信息缺失
+  transcript: '客户：省内烟草稽核组做抽检，随机拿一条只扫上面的 PDF417，要能看到红外辅助定位的落点，方便瞄准。
+
+    销售：涉及出库全量稽核吗？
+
+    客户：小桌子抽件核一下，出库统计不是我们这边的。吕工管设备，想先看看带定位的手持款。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 单标签识别
+    barcode_types:
+    - PDF417
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 吕工
+    concerns:
+    - 便于瞄准
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300DP
+    case: []
+    pain: []
+  rationale: 三个手持型号同时明示 PDF417、红外定位。抽检无出库节拍或设备积尘现象。（kb v2 重标 2026-11-20：支持PDF417码制，具备红外辅助定位功能，适用于单标签识别场景。；规则复核：未变型号不因重标删除：保留 SR300DP；硬约束「红外辅助定位」：知识库原文不支持，移除 SR550）
+- sample_id: T046
+  family: 烟叶仓湿度监测
+  tags:
+  - 无匹配
+  - 否定需求
+  transcript: '客户：我们烟草仓想换一套湿度传感器，全天记棚里的湿度。合同指标都批完了，只差选供货商签合同。
+
+    销售：是现有二维码在高湿下读不出来？
+
+    客户：没有这个问题，条码一直正常。这次只买湿度监测设备。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 湿度监测
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 客户采购传感器，E4 所述高湿读码失效并未发生。
+- sample_id: T047
+  family: 烟箱覆膜交接
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：卷烟运输交接，一箱一次扫码。箱外的膜照出人影，QR 得歪过去才读到，日均950箱要过这关。
+
+    销售：是出库分拣来不及吗？
+
+    客户：是复点签交接单，耗时先不考核，就看反光样能不能读。2.5万买试验服务和手持一起，先跑三天。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: 日均950箱
+    budget_range: 2.5万
+    decision_roles: []
+    concerns:
+    - 强反光
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300DP
+    - SR550
+    case: []
+    pain:
+    - 痛点E3
+  rationale: E3 对应覆膜反光，红外手持可试，烟草逐件提速与粉尘故障不是这次难点。
+- sample_id: T048
+  family: 无项目信息的转接
+  tags:
+  - 销售干扰
+  - 信息缺失
+  transcript: '销售：上次卷烟出库那款五万，是你们要续签？我这就把型号和日量抄过去。
+
+    客户：这是烟草配送值班电话，我只管电话转接。哪一组有项目都不知道，这个价也没法替他们确认。
+
+    销售：那我等业务组自己联系。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns: []
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 能确认行业，采购请求、预算和阶段均无客户依据，三库应暂缓推荐。
+- sample_id: T049
+  family: 总装安全件绑定
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：总装厂的安全气囊装车前，把车身 Code128 和气囊 DataMatrix 一起绑定存档；偶尔为了重录号把节拍拖长。
+
+    销售：三百九十是气囊件数？
+
+    客户：日产390台整车，不能拿件数当车数。戴工负责现场验收，8.4万先出小批验证。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - DataMatrix
+    daily_volume: 日产390台
+    budget_range: 8.4万
+    decision_roles:
+    - 戴工
+    concerns:
+    - 节拍同步
+    - 安全件绑定
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-016
+    pain:
+    - 痛点24
+  rationale: 同工序案例 016 记录高速和全功能终端，四码以内的比对机也有能力依据，痛点 24 为安全件绑定与节拍。
+- sample_id: T050
+  family: 总装安全件绑定
+  tags:
+  - 术语噪声
+  - 客户更正
+  transcript: '销售：你们是生产安全气囊的配件厂，我们拿汽配贴料盒那个方案吧？
+
+    客户：我们是主机厂！总装线拿车身扣德128和气囊酷儿码一起过，错绑要拦在产线节帕里。不是料盒。
+
+    客户：岸松牌已经来测过，下礼拜你们用同一组车身测，两个成绩排一起看。预算不对外讲。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 防错绑
+    - 节拍同步
+    competitors:
+    - 岸松牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-016
+    pain:
+    - 痛点24
+  rationale: 采购方为整车厂，工序与 016/24 一致。客户未公开预算。
+- sample_id: T051
+  family: 整车下线逆光复点
+  tags:
+  - 口语表达
+  - 常规
+  transcript: '客户：我们整车一下线停在半露天位，搬运员手持复点挡风玻璃上的 QR。一到下午就反光，屏幕也看不清。
+
+    销售：需要把新安全件绑到 VIN 吗？
+
+    客户：没有第二个码，只复点。日产580台，3.8万给验车岗先试一周的太阳光。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: 日产580台
+    budget_range: 3.8万
+    decision_roles: []
+    concerns:
+    - 强反光
+    - 手持定位
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR400
+    - SR550
+    case: []
+    pain:
+    - 痛点25
+    - 痛点E3
+  rationale: 整车下线强光为 25，玻璃反光同时符合 E3。016 是总装绑定工序。（kb v2 重标 2026-11-20：客户需要手持设备进行QR码识别，且在强反光环境下使用。SR550和SR400都支持QR码，并具备高亮补光功能以应对反光问题。；规则复核：未变型号不因重标删除：保留 SR300DP）
+- sample_id: T052
+  family: 整车交车单核交
+  tags:
+  - 数量口径
+  - 销售干扰
+  transcript: '客户：我们整车厂交付大厅要在桌上把钥匙袋 QR 和纸交车单 Code128 核成对，配错了客户来回跑。日均交95台。
+
+    销售：可以用总装线每小时多少台写收益吧？
+
+    客户：别混着算，这是交车时核两张单。时经理负责试点验收，先拿上个月错发的袋子试。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    - Code128
+    daily_volume: 日均95台
+    budget_range: null
+    decision_roles:
+    - 时经理
+    concerns:
+    - 交车单匹配
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain: []
+  rationale: 台面双签一致性有候选。016 对标的是 VIN 与安全件绑定，不能为钥匙交付收益背书。（kb v2 重标 2026-11-20：支持多标签复核，能够同时读取QR和Code128码制，适用于手持作业中的条码与字符识别）
+- sample_id: T053
+  family: 整车漆膜厚度
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '客户：整车涂装段日产410台，想找带校准证明的漆膜测厚仪，比较两种探头的复测误差。
+
+    销售：是在暗处读涂装标签吗？
+
+    客户：只要测厚，校准证书还得跟探头一一对应。条码系统不动。
+
+    销售：配件厂那把旧探头还参加吗？
+
+    客户：不参加，这轮是晴涧牌和渡石牌，两个都是测厚探头。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: unknown
+    barcode_types: []
+    daily_volume: 日产410台
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 测量漆膜厚度
+    competitors:
+    - 晴涧牌
+    - 渡石牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 涂层测厚与标签码制、追溯能力无关，当前三库均没有相应条目。
+- sample_id: T054
+  family: 物流外露码整托调拨
+  tags:
+  - 跨行业对标
+  - 常规
+  transcript: '客户：我们是家纺工厂自己发床品，库里48托一天。箱面 QR 和 Code128 都朝外，想整托批扫。
+
+    销售：知识库里可能没有家纺厂整托改造的实绩。
+
+    客户：没关系，我就要看快递分拨整托扫描的先例，看他们怎么摆码，别用快递的损坏率替我们算账。
+
+    销售：那我按一次演示准备？
+
+    客户：对，试点预算5万，先拿我们自己的两托货验证。
+
+    销售：快递案例里如果写了人工省了多少，也一并用在家纺的收益上？
+
+    客户：只能看摆码和围板怎么扫。我们自己计时，不能从快递案例搬数字当收益。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 整托批量识别
+    barcode_types:
+    - QR
+    - Code128
+    daily_volume: 日均48托
+    budget_range: 5万
+    decision_roles: []
+    concerns:
+    - 整托采集
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - M1
+    case:
+    - CASE-2025-004
+    pain: []
+  rationale: 客户主动接受快递整托先例 004，家纺制造归其他行业。物流的破损成本没有迁移依据。（kb v2 重标 2026-11-20：客户需要整托批量识别，且预算在5万左右，M1、SR300C和SR300-W40均支持QR和Code128码制的整托扫描，适用于物流快递场景，可以满足客户需求。）
+- sample_id: T055
+  family: 博物馆盘库制式
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '客户：博物馆藏品盘库标签是无源射频的，箱子不能开，也不允许贴可见条码。伍工管设备验证，预算6万。
+
+    销售：这是要读印在标签上的二维码吗？
+
+    客户：不是，库房交接入库只能用射频读写器。先拿几口箱子试读。
+
+    销售：假设改成给藏品盒补一张纸标签，能重新讨论吗？
+
+    客户：保管规程不允许，这是这次征集设备的前提。预算里也没有重贴标签的费用。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 出入库识别
+    barcode_types: []
+    daily_volume: null
+    budget_range: 6万
+    decision_roles:
+    - 伍工
+    concerns:
+    - 仅用射频识别
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 明确采购 RFID，库内型号页只证明光学识别。无可引用的同行业案例或环境痛点。
+- sample_id: T056
+  family: 集成商保密产线
+  tags:
+  - 信息缺失
+  - 硬约束
+  transcript: '客户：我替终端客户做集成，行业保密。已确认 QR 过固定支架时必须用 IO 触发，先按这个选型。
+
+    销售：要写房地产或制药厂吗？我们总要填个行业。
+
+    客户：一律空着，没授权披露。姜工是项目技术负责人，评估样机接 PLC 能不能收到事件。'
+  gold_need_profile:
+    industry: unknown
+    scenario: 产线嵌入识别
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 姜工
+    concerns:
+    - IO触发
+    - 固定安装
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case: []
+    pain: []
+  rationale: 行业未知仍可依固定 IO 独立选出 SR350。没有行业证据支持具体案例或痛点。（kb v2 重标 2026-11-20：客户明确要求QR码通过固定支架时使用IO触发，这些型号支持产线嵌入式安装和IO触发功能。）
+- sample_id: T057
+  family: 无项目信息的转接
+  tags:
+  - 信息缺失
+  - 销售干扰
+  transcript: '销售：我找昨天说要 QR、预算四万的李经理，请问是这里？
+
+    客户：您打错分机了，这里是总机，我不认识这个人，也不知道您说的项目。
+
+    销售：那我留个分机，等对方方便再回。'
+  gold_need_profile:
+    industry: unknown
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns: []
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 项目信息全部来自销售猜测，九字段均缺依据。
+- sample_id: T058
+  family: 旧合同开票咨询
+  tags:
+  - 领域外
+  - 数量口径
+  transcript: '客户：去年那张设备合同的发票还没收到，金额5.5万。我现在只想要财务邮箱。
+
+    销售：这5.5万是今年的新设备经费吗？要不要带上去年的对比型号？
+
+    客户：没有新采购，只追发票。设备用在哪里我也不知道。'
+  gold_need_profile:
+    industry: unknown
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns: []
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 历史合同金额不构成新预算，开票咨询没有当前采购需求。
+- sample_id: T059
+  family: 保管室扫码器换电
+  tags:
+  - 领域外
+  - 销售干扰
+  transcript: '客户：我们是高校资产保管室，有个老扫码器没电了，我只想打听哪里卖替换电池。
+
+    销售：是不是在拿青栎牌和我们的整机比价？我给你一套新机方案。
+
+    客户：青栎牌是手里这台旧机，没在比整机，电池规格也得回去查。'
+  gold_need_profile:
+    industry: 其他
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 更换电池
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 旧设备的牌子不是本次竞品。库内没有可核对的替换电池 SKU、案例或痛点。
+- sample_id: T060
+  family: 食品内外包装复核
+  tags:
+  - 客户更正
+  - 数量口径
+  transcript: '销售：代工厂的两个客户都谈了试点，我先按药品那份的8万写？
+
+    客户：那份是隔壁项目。今天只算我们厂做的饼干礼盒，外箱 QR、内袋 EAN，要确认装进去的是同一口味。
+
+    销售：记成一天1200箱？
+
+    客户：那是两客户加总，饼干线日均420箱。
+
+    销售：那谁看样，预算写多少？
+
+    客户：邱工验收，饼干这线只批了3.7万试点，拿六个错装的箱子让他看。药品的单别合。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    - EAN
+    daily_volume: 日均420箱
+    budget_range: 3.7万
+    decision_roles:
+    - 邱工
+    concerns:
+    - 内外一致
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-007
+    pain: []
+  rationale: 任务、行业、日量及预算属于本次食品线，案例 007 直接对标内外包装复核。（kb v2 重标 2026-11-20：两款设备均支持多标签复核，覆盖QR和EAN码制，且具备批量扫描能力，符合客户对内外包装一致性的需求。）
+- sample_id: T061
+  family: 快递质量统计查询
+  tags:
+  - 信息检索
+  - 否定需求
+  transcript: '客户：我在快递服务质量组，来找三类行业材料。服务慢会不会流失客户、投诉率怎么对标、同行包裹的包装完整率有什么数据。
+
+    销售：要拿整托扫描提速的客户案例吗？
+
+    客户：先做行业调研，只收上面三类统计，没提设备项目。识别坏面单的补录费用也不在这次表里。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 客户流失
+    - 投诉率
+    - 包装完整率
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain:
+    - 痛点4
+    - 痛点5
+    - 痛点6
+  rationale: 痛点 4、5、6 分别给出客户流失、申诉统计、包装完整率线索。无需返回型号或设备案例。
+- sample_id: T062
+  family: 铁路检修码对样
+  tags:
+  - 硬约束
+  - 否定需求
+  transcript: '客户：铁路检修站工具铭牌要读汉信码，一次一把扳手，用手持。柜子上那台檀舟牌只用来打印。
+
+    销售：两个牌子都进比选了吗？
+
+    客户：只有云砚牌在跟你们比读码，打印机不参选。柏工负责评样，预算等看完再说。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 单标签识别
+    barcode_types:
+    - 汉信码
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 柏工
+    concerns:
+    - 手持识别汉信码
+    competitors:
+    - 云砚牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR550
+    case: []
+    pain: []
+  rationale: 真正的竞品只有云砚牌。SR550 明示汉信码，库内无铁路检修同工序案例。
+- sample_id: T063
+  family: 打印厂暗房打样
+  tags:
+  - 常规
+  - 术语噪声
+  transcript: '客户：我们印刷厂在暗房验打样纸，一张只读一个码。有的写作酷儿码，有的是得塔矩阵。日均90张。
+
+    销售：两种码需要放在一起比内容吗？
+
+    客户：不用，一次读一种，主要是灯不能开亮，想试轻便带补光的。试样经费1.5万。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    - DataMatrix
+    daily_volume: 日均90张
+    budget_range: 1.5万
+    decision_roles: []
+    concerns:
+    - 暗光环境
+    - 轻便
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain:
+    - 痛点E1
+  rationale: 两种可替代码制与一次只读一码可以同时成立。便携机有补光，低照度对应 E1。
+- sample_id: T064
+  family: 物流外露码整托调拨
+  tags:
+  - 销售干扰
+  - 否定需求
+  transcript: '销售：纪要上有两期，二期要给药房做追溯，一起报数据库模块？
+
+    客户：今天签的是一期快递仓整托点件，外露 QR，不查药盒。二期由别的团队做。
+
+    销售：试点是上个月那个日均35托的库？
+
+    客户：去年那个关了。现在的发货区一天52托。
+
+    销售：谁签，合同金额范围是多少？
+
+    客户：苏经理已经批了一期4.8万，现在发合同，二期不占这笔钱。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 整托批量识别
+    barcode_types:
+    - QR
+    daily_volume: 日均52托
+    budget_range: 4.8万
+    decision_roles:
+    - 苏经理
+    concerns:
+    - 整托采集
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - M1
+    case:
+    - CASE-2025-004
+    pain: []
+  rationale: 忽略未来药房任务及已关闭的旧库，当前物流整托场景有 004 对标。（kb v2 重标 2026-11-20：客户需要整托批量识别QR码，M1和SR300C均适用于电商物流场景下的整托批量识别。；规则复核：未变型号不因重标删除：保留 SR300-W40）
+- sample_id: T065
+  family: 汽配返修工位防护
+  tags:
+  - 硬约束
+  - 数量口径
+  transcript: '销售：返修台这回打算采购几台？
+
+    客户：我们给车厂修转向器，一次扫一个配件上的 Code128。手上有清洗液，机子要能水洗，从1.5米台面摔下来也得扛得住。
+
+    销售：一天有多少返件？预算是整个组的？
+
+    客户：台数定了三台，返件量没数过。一台上限0.9万，梁经理签好采购单了，今天让你出合同。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: 0.9万/台
+    decision_roles:
+    - 梁经理
+    concerns:
+    - 抗摔
+    - 可水洗
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300DP
+    case: []
+    pain: []
+  rationale: 加固页明确写出可水洗和 1.5 米跌落。三台是采购量，返修台防跌落没有直接案例或量化痛点。
+- sample_id: T066
+  family: 快递逐件装卸
+  tags:
+  - 硬约束
+  - 常规
+  transcript: '客户：快递支线车半夜卸货，货入库时每件一张 PDF417，日均3700件。车厢里面很暗。
+
+    销售：能中途换电吗？
+
+    客户：这批车一轮12小时不换机，必须标明续航12小时。给你的6万是这次试用预算，跑一轮再决定。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均3700件
+    budget_range: 6万
+    decision_roles: []
+    concerns:
+    - 续航12小时
+    - 暗光环境
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    case: []
+    pain:
+    - 痛点E1
+  rationale: W40 明示 PDF417 和 12 小时续航，暗车厢可引用 E1。案例 004 的整托批扫不直接对标逐件入库。
+- sample_id: T067
+  family: 药品近效期盘拣
+  tags:
+  - 常规
+  - 信息缺失
+  transcript: '客户：我们开连锁药店，月末盘点时要把 EAN 商品码和 DataMatrix 批号一起核对，近效期的单列。
+
+    销售：是每天下班都盘？要查药盒的真伪吗？
+
+    客户：每月才做一次，不查真伪。方经理管这事，叫我先弄懂设备怎么用。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 多标签复核
+    barcode_types:
+    - EAN
+    - DataMatrix
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 方经理
+    concerns:
+    - 批号核对
+    - 近效期管理
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain:
+    - 痛点11
+  rationale: 药房任务是两码核对和近效期管理，对应痛点 11。门店验真案例 008 无近效期盘点记录。（v1.1 复核：门店月末盘点要到货架逐品规走，属移动作业，M1 不适用。）
+- sample_id: T068
+  family: 化工桶品名批次比对
+  tags:
+  - 常规
+  - 客户更正
+  transcript: '客户：我们做工业涂料，打样间把试剂桶的 QR 跟配料单的 Code128 放一起核，怕两种色号贴串了。
+
+    销售：你上回报的是一天80桶。
+
+    客户：我漏报了另一个班，合起来日均180桶。包工是签单人，2.4万已经批好，直接走下单手续。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    - Code128
+    daily_volume: 日均180桶
+    budget_range: 2.4万
+    decision_roles:
+    - 包工
+    concerns:
+    - 防错贴
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-013
+    pain:
+    - 痛点18
+  rationale: 以客户补报的两班合计为准。化工品名与批次比对案例 013 与错发痛点 18 可对标。
+- sample_id: T069
+  family: 日化组合装绑定
+  tags:
+  - 口语表达
+  - 销售干扰
+  transcript: '销售：你们洗护新品也上灌装线读码吧？我可以按线体报。
+
+    客户：不是灌装。仓库把两瓶洗发露和一个赠品封一起，要让三个瓶上的 QR 跟封套那个 QR 绑成一组。
+
+    客户：日均950组，上周手登记错了。先拿二十组现场试，钱等试完再谈。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    daily_volume: 日均950组
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 组合绑定
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain:
+    - 痛点21
+  rationale: 三个瓶码加封套码共四个，SR400 与 SR550 明确支持同画面四码。组合绑定对应痛点 21。
+- sample_id: T070
+  family: 家电部件保修配档
+  tags:
+  - 数量口径
+  - 常规
+  transcript: '客户：我们造热水器，日产730台。保修时老说不清哪块控制板装了哪台机，板和机身都是 Code128。
+
+    销售：现在怎么留档？
+
+    客户：拍两张照回头敲，想同一个画面把两个号绑上。叶经理负责售后验收，5万够试一条线，先拿返修记录验一验。
+
+    销售：是把你们现在的板号直接上传，还是查现场旧纸单？
+
+    客户：两件都得走通。取一台热水器，看记录能不能指回原来那块板，否则以后保修还是说不清。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 多标签复核
+    barcode_types:
+    - Code128
+    daily_volume: 日产730台
+    budget_range: 5万
+    decision_roles:
+    - 叶经理
+    concerns:
+    - 部件归属
+    - 保修追溯
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-015
+    pain:
+    - 痛点22
+  rationale: 同机部件配对有直接案例 015 与痛点 22。两张照片属于现行操作。
+- sample_id: T071
+  family: 电池模组层级绑定
+  tags:
+  - 常规
+  - 否定需求
+  transcript: '客户：我们做动力电池模组，维修时旧电芯取出来，新电芯的 DataMatrix 得重新绑到模组 QR。
+
+    销售：是壳体反光读不出吗？
+
+    客户：光线没问题，读得出，就是维修后上下级对应错。卫工负责选型，这两天正比两份方案。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 多标签复核
+    barcode_types:
+    - DataMatrix
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 卫工
+    concerns:
+    - 层级绑定
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-012
+    pain:
+    - 痛点17
+  rationale: 层级关系错误对应痛点 17 和案例 012 的绑定部分，无反光问题。
+- sample_id: T072
+  family: 烟草月台与库房点货
+  tags:
+  - 硬约束
+  - 客户更正
+  transcript: '客户：卷烟库要换一批出库点货用的机器，纸箱灰把接口堵了。条码是 Code128，每天出4200件。
+
+    销售：上次说全套四万五？
+
+    客户：那版含备机，最后批的是3.8万。仓管写了整机可水洗这条，按这个标准出订单。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 出入库识别
+    barcode_types:
+    - Code128
+    daily_volume: 日均4200件
+    budget_range: 3.8万
+    decision_roles: []
+    concerns:
+    - 防尘
+    - 可水洗
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300DP
+    case:
+    - CASE-2025-011
+    pain:
+    - 痛点15
+  rationale: 预算以含义明确的最后批款为准。案例 011 的加固机与痛点 15 均对应积尘故障。
+- sample_id: T073
+  family: 总装安全件绑定
+  tags:
+  - 销售干扰
+  - 常规
+  transcript: '销售：您这边是给主机厂送件的供应商？
+
+    客户：我们就是整车总装。日产260台，安全带 QR 和车身 Code128 得在一个节拍内绑好，错装了不能放行。
+
+    客户：罗工负责选型，说先给他半个班跑并线试验。
+
+    销售：罗工是当班装配员还是能定验收的人？
+
+    客户：罗工是工艺签字人。执行的班组会换，试验结果最后由他来认。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 多标签复核
+    barcode_types:
+    - QR
+    - Code128
+    daily_volume: 日产260台
+    budget_range: null
+    decision_roles:
+    - 罗工
+    concerns:
+    - 防错装
+    - 节拍
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR400
+    - SR550
+    case:
+    - CASE-2025-016
+    pain:
+    - 痛点24
+  rationale: 采购方为整车总装。案例 016 的高速及全功能终端与多标签复核机均有相应依据。
+- sample_id: T074
+  family: 图书馆还书车
+  tags:
+  - 领域外
+  - 信息缺失
+  transcript: '客户：我是图书馆的，我们只想买还书用的小推车。
+
+    销售：是带读码器的智能车吗？
+
+    客户：普通铁架带轮子，书拣好人工推回去。先问问有没有现货。'
+  gold_need_profile:
+    industry: 其他
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns: []
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 实物为普通推车，客户没有提出读码任务。
+- sample_id: T075
+  family: 无项目信息的转接
+  tags:
+  - 信息缺失
+  - 销售干扰
+  transcript: '销售：我看系统上是药品追溯、预算8万，我按这个接着做？
+
+    客户：那是上一家公司的备注。我替同事转个分机，他今天不在，我不知道他要问什么。
+
+    销售：那等负责的人回电，我把旧备注撤下来。
+
+    销售：那我先留一个机器名，方便你同事回电的时候问？
+
+    客户：别代他选。我连他咨询的是设备还是售后都不知道，等他本人说。'
+  gold_need_profile:
+    industry: unknown
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns: []
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 销售引用的上一家资料不能归入本客户，三库均应留空。
+- sample_id: T076
+  family: 温差与冷库交接
+  tags:
+  - 数量口径
+  - 口语表达
+  transcript: '客户：是给生鲜快递签收的，冷库门口背光，手里有码也经常对不准；从库里出来还糊一层水汽。每件只扫一个 QR。
+
+    销售：单子上的九千是日件量吧？
+
+    客户：那是上个月坏件理赔的金额。日量我回头问，先把两台样机借来试试温差。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 低温结露
+    - 背光
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - SR550
+    case: []
+    pain:
+    - 痛点E1
+    - 痛点E4
+  rationale: 物流手持机有补光与红外依据，低温结露只支持安排试机，库内没有承诺指定低温等级的参数。（v1.1 复核：功能速查「背光 → 首选 SR300-W40、SR550」，SR550 不应被排除。）
+- sample_id: T077
+  family: 日化全量采集查窜货
+  tags:
+  - 口语表达
+  - 常规
+  transcript: '客户：我们做香水。瓶上的 QR 出厂时抽着扫，渠道部发现有货从甲区倒到乙区，查不全，要在灌装线上改为每瓶采。
+
+    销售：现在进行到哪了？
+
+    客户：正把栀禾牌和你们放一张表里比，看谁能补齐这条流向记录。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 防窜货溯源
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 查跨区流货
+    competitors:
+    - 栀禾牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR350
+    case:
+    - CASE-2025-014
+    pain:
+    - 痛点20
+  rationale: 客户要求在灌装线全量采集。014 的线端采用 SR350，痛点 20 记载抽检与跨区流货。
+- sample_id: T078
+  family: 贴签印版换批
+  tags:
+  - 口语表达
+  - 常规
+  transcript: '客户：我们给自己生产的药贴签，印版切换时偶尔前批的说明签还在料斗里。盒侧的 EAN 和新签上的 QR 得对上才敢放行。
+
+    销售：是去数据库查追溯码吗？
+
+    客户：就在包装台比这两张签。一天过5200盒，洪经理管放行，说寄两批新旧签先看能不能挑出混的。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 多标签复核
+    barcode_types:
+    - EAN
+    - QR
+    daily_volume: 日均5200盒
+    budget_range: null
+    decision_roles:
+    - 洪经理
+    concerns:
+    - 防错贴
+    - 标签一致性
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR400
+    - SR550
+    case: []
+    pain: []
+  rationale: 三个候选有包装台多标签比对依据。现有药厂案例、量化痛点没有印版防混的记录。（kb v2 重标 2026-11-20：两款设备均支持EAN和QR码识别，并具备批量扫描能力，适用于多标签复核场景，确保标签一致性。）
+- sample_id: T079
+  family: 压铸坯磨损码
+  tags:
+  - 术语噪声
+  - 常规
+  transcript: '客户：我们做汽车压铸件，回筐时一只扫一个得塔矩阵。坯子互相蹭，码印掉一点就得抄。
+
+    销售：是油溅到标签上吗？
+
+    客户：干筐，没有油，就是磨损。日产2600件，4万做试点，先拿最差的一筐试样。
+
+    销售：除了我们还有哪台要一起试？
+
+    客户：岑溪牌也送了样机。把它和你们的机子扫同一筐，逐件记两边重扫的次数，最后按结果选。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日产2600件
+    budget_range: 4万
+    decision_roles: []
+    concerns:
+    - 磨损码识别
+    competitors:
+    - 岑溪牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300DP
+    - SR550
+    case:
+    - CASE-2025-005
+    pain: []
+  rationale: 005 和 SR300DP 有汽配磨损实绩，SR550 的模糊匹配也可候选。未提油污和强反光。
+- sample_id: T080
+  family: 食品封装在线检漏印
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：麦片灌袋到封口那一下，机器得看见 QR，空白袋不能过去。我们要装在输送带上，IO触发是硬条件。
+
+    销售：样机什么时候一起测？
+
+    客户：跟青厂送来的借机同一天测；那台是谁供的还没查清。日产28000袋，顾工主持选型，两套方案共用4.6万的预算上限。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 产线嵌入识别
+    barcode_types:
+    - QR
+    daily_volume: 日产28000袋
+    budget_range: 4.6万
+    decision_roles:
+    - 顾工
+    concerns:
+    - 检出漏码
+    - IO触发
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-003
+    pain: []
+  rationale: 固定 IO 触发见 SR350，食品线缺码可参照 003。客户没有确认另一台的供应商品牌。（kb v2 重标 2026-11-20：客户需要支持QR码识别、IO触发，且适用于食品饮料产线嵌入式安装。SR350和FX420、FX80均满足这些条件，且能够适应高速产线需求。）
+- sample_id: T081
+  family: 食品封装在线检漏印
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：酱油换了一版瓶盖，上面印 QR。我们要把读头固定到封盖机后，看漏印还能不能赶着节拍踢掉。
+
+    销售：日量四万一是三班总量还是单班？
+
+    客户：三班合计日产41000瓶。裴工负责工艺验收，预算5.4万，跑完一周样线再决定。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 产线嵌入识别
+    barcode_types:
+    - QR
+    daily_volume: 日产41000瓶
+    budget_range: 5.4万
+    decision_roles:
+    - 裴工
+    concerns:
+    - 节拍同步
+    - 检出漏码
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-003
+    pain: []
+  rationale: 固定产线节拍对应 SR350，案例 003 可对标食品封盖后在线检漏。（kb v2 重标 2026-11-20：客户需要固定安装的读码设备，且要求节拍同步和检出漏码。SR350、FX420 和 FX80 均支持产线嵌入式安装，并具备高速识别和节拍同步的能力，符合客户需求。）
+- sample_id: T082
+  family: 驿站扫货架
+  tags:
+  - 销售干扰
+  - 数量口径
+  transcript: '销售：联盟快递站说日均两万件，这次是换全区的机子？
+
+    客户：就我们这个驿站。货上架入库时一件扫一个 QR，日均780件。我们想要轻便手持，挂在手腕上走。
+
+    客户：翟经理批了1.8万给本站，合同今天回传。联盟那个量别算进来。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 出入库识别
+    barcode_types:
+    - QR
+    daily_volume: 日均780件
+    budget_range: 1.8万
+    decision_roles:
+    - 翟经理
+    concerns:
+    - 轻便
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain: []
+  rationale: 单站入库和便携性指向 SR100-S8，全区件量与本次范围不同。
+- sample_id: T083
+  family: 医疗器械UDI改造
+  tags:
+  - 术语噪声
+  - 硬约束
+  transcript: '销售：注册资料那批样品这周能寄吗？
+
+    客户：我们医疗器械厂要补优地爱的采集记录。几个规格标签排版都不一样，码是得他矩阵。想坐在桌前双手摆样品，必须免手持。
+
+    客户：唐工替我们审验收材料，核了7万试点费，得先看样品演示。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: UDI合规
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: 7万
+    decision_roles:
+    - 唐工
+    concerns:
+    - UDI合规
+    - 免手持
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-006
+    pain:
+    - 痛点12
+  rationale: 转写里的优地爱和得他矩阵分别指 UDI 与 DataMatrix。桌面限定选 M1，标签不统一对应痛点 12。（kb v2 重标 2026-11-20：SR550 支持 DataMatrix 与 UDI 标准，并且可以满足桌面免手持操作的需求。；规则复核：硬约束「免手持」：知识库原文不支持，移除 SR550；硬约束「免手持」：按条目原文补入 SR350、FX420、FX80）
+- sample_id: T084
+  family: 医疗器械UDI改造
+  tags:
+  - 常规
+  - 硬约束
+  transcript: '销售：这次准备交付什么样的验收样件？
+
+    客户：我们做医疗器械，最小包装的 UDI 两种载体都有，DataMatrix 和 Code128，得把 DI 和 PI 都读全，老包装也有。
+
+    客户：日产3400盒，康经理签了8.6万采购单，让我找你要正式合同。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: UDI合规
+    barcode_types:
+    - DataMatrix
+    - Code128
+    daily_volume: 日产3400盒
+    budget_range: 8.6万
+    decision_roles:
+    - 康经理
+    concerns:
+    - UDI合规
+    - 多码制
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR550
+    case:
+    - CASE-2025-006
+    pain:
+    - 痛点12
+  rationale: UDI 项目选型表和案例 006 记录 M1、SR550，载体混用对应痛点 12。（kb v2 重标 2026-11-20：SR550 支持 DataMatrix 与 Code128，符合医疗器械 UDI 读取需求，并且可以同时读取 DI 和 PI 信息。）
+- sample_id: T085
+  family: 医疗器械UDI改造
+  tags:
+  - 销售干扰
+  - 信息缺失
+  transcript: '客户：我在器械厂做资料收集，想把包装上的 UDI 跟数据库核一下。是哪类包装先上，还在等法规组排。
+
+    销售：我手上有家耗材厂，样件是 DataMatrix。你这边也登记成它？
+
+    客户：先别，我们还没见到实物。
+
+    销售：上一家一天三千个，我排个同样大小的试点？
+
+    客户：也先留白。我们只确定要核验 UDI 数据库，量和载体都得等法规组确认。
+
+    销售：要把这个月的试用排进去吗？
+
+    客户：不着急，我还在补课，先发资料。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: UDI合规
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - UDI数据库核验
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR550
+    case:
+    - CASE-2025-006
+    pain: []
+  rationale: 客户只确认数据库核验，案例 006 有直接依据。尚无标签规格混乱或跟台抄录的描述。（kb v2 重标 2026-11-20：客户需要核验UDI数据库，SR550支持全码制识别（包括DataMatrix与GS1-128），适用于医疗器械UDI合规场景。）
+- sample_id: T086
+  family: 药品流通到货验真
+  tags:
+  - 销售干扰
+  - 数量口径
+  transcript: '销售：供应商给的运输报价也是你们设备的成本吗？
+
+    客户：那笔不算。连锁药房新开店到货要查验每盒药的 DataMatrix 追溯码，慢就排队。设备款单独批了1.6万。
+
+    客户：两万盒是首批一车货，还不知道平均一天多少。采购已经决定买，合同发过来就办。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: 1.6万
+    decision_roles: []
+    concerns:
+    - 到货验真
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR550
+    case:
+    - CASE-2025-008
+    - CASE-2025-009
+    pain:
+    - 痛点10
+  rationale: 首批货量不等于日量。药房到货核验对应案例 008、009 与逐盒验收痛点 10。（kb v2 重标 2026-11-20：客户需要查验药品的DataMatrix追溯码，且预算为1.6万。SR550支持DataMatrix和GS1-128，并具备OCR字符识别能力；SR300-S10也支持DataMatrix，适用于高速产线单标签识别，满足到货验真的需求。）
+- sample_id: T087
+  family: 药品流通到货验真
+  tags:
+  - 常规
+  - 数量口径
+  transcript: '客户：我们给药房配药，配送中心日均到24000盒，药盒上的 DataMatrix 得逐盒查追溯库。早班一车货能排到午饭。
+
+    销售：经费按一辆车单独批么？
+
+    客户：6.8万是给验收岗的总经费。翟工负责试一条道，先量一下从卸货到验完多久。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均24000盒
+    budget_range: 6.8万
+    decision_roles:
+    - 翟工
+    concerns:
+    - 逐盒验收
+    - 缩短排队
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR550
+    case:
+    - CASE-2025-008
+    - CASE-2025-009
+    pain:
+    - 痛点10
+  rationale: 到货验收在 008、009 有对标，排队与逐盒扫码对应痛点 10。（kb v2 重标 2026-11-20：客户需要逐盒扫描DataMatrix码进行药品追溯查询，SR550支持全码制包括DataMatrix且具备OCR字符识别功能，而SR300-S10也支持DataMatrix码的快速识别。）
+- sample_id: T088
+  family: 药品流通到货验真
+  tags:
+  - 术语噪声
+  - 硬约束
+  transcript: '销售：配送中心的验收桌，是准备摆样盒还是拿机器走？
+
+    客户：摆桌上，双手倒筐子，不许占一只手。连锁药房收货要批量验真，追塑码载体是得他矩阵，现在逐盒扫实在慢。
+
+    客户：4.4万已经批好，采购让我今天把订单型号报回去。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: 4.4万
+    decision_roles: []
+    concerns:
+    - 免手持
+    - 批量验真
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - M1
+    case:
+    - CASE-2025-008
+    - CASE-2025-009
+    pain:
+    - 痛点10
+  rationale: 免手持查库限定 M1，逐盒验收慢对应痛点 10。两个近音词分别还原为追溯码与 DataMatrix。
+- sample_id: T089
+  family: 药品流通到货验真
+  tags:
+  - 客户更正
+  - 数量口径
+  transcript: '销售：今天是连锁加盟店的验收机，预算五万每家、日均六千二？
+
+    客户：等一下，620盒才是一家试点店日均到货，逐盒查 Code128 追溯码排队很久。3.5万是一家店全部设备款。
+
+    客户：五万是以前装修钱。祁经理刚批了这家采购，照3.5万拟合同。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 追溯码查询
+    barcode_types:
+    - Code128
+    daily_volume: 日均620盒
+    budget_range: 3.5万
+    decision_roles:
+    - 祁经理
+    concerns:
+    - 到货验真
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR550
+    case:
+    - CASE-2025-008
+    - CASE-2025-009
+    pain:
+    - 痛点10
+  rationale: 取单店设备款与单店日量。连锁到货查码有 008、009 和痛点 10 依据。（kb v2 重标 2026-11-20：客户需要查询Code128追溯码，预算为3.5万。SR550和SR300-S10均支持Code128码制，且适用于药品追溯码查询场景。）
+- sample_id: T090
+  family: 标签室防爆认证
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '客户：我们化工库危险区内一天点310桶，单扫桶上的 QR。盛工负责准入，必须有设备防爆证书和对应型号。
+
+    销售：有 IP67 防水的机器，能先当防爆机给你试么？
+
+    客户：不行，先拿同一型号的防爆证书来，我们审过材料才会让进试用。只给我有证的同场景项目。
+
+    销售：另一家也按这个条件审么？
+
+    客户：是，雁棠牌的资料也在我们这里等审核，两家都先过准入，才谈现场试用。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: 日均310桶
+    budget_range: null
+    decision_roles:
+    - 盛工
+    concerns:
+    - 防爆认证
+    competitors:
+    - 雁棠牌
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 防护等级不能证明防爆认证，现有型号和案例缺该证书记录。没有提到油污或货品错发。
+- sample_id: T091
+  family: 瓶身印字补打
+  tags:
+  - 无匹配
+  - 销售干扰
+  transcript: '销售：你们日化瓶漏了字，我推荐识别设备先把错的挑出来吧？
+
+    客户：已经挑出来了，夏工负责买的是能把日期补印回去的喷印机。我们先前就有读头。
+
+    客户：这三万是补打工位的，已批采购，今天就要发询价单走合同。'
+  gold_need_profile:
+    industry: 日化
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: 3万
+    decision_roles:
+    - 夏工
+    concerns:
+    - 补打印字
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 采购对象只承担喷印，固定式识别设备和采码案例不能支持补打印字。
+- sample_id: T092
+  family: 空调外机柜侧码
+  tags:
+  - 常规
+  - 硬约束
+  transcript: '客户：空调外机壳太大，出厂抽一个 QR，有时在左边，有时贴得偏中间，靠手去找老耽误。日均过460台。
+
+    销售：还需要同时把压缩机条码绑上吗？
+
+    客户：只读外壳一个码。先了解哪种手持明确有内容偏移补偿，暂时没做试用计划。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: 日均460台
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 内容偏移补偿
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR300DP
+    case: []
+    pain:
+    - 痛点23
+  rationale: 大件贴签位置不定对应痛点 23，功能页列出四个偏移补偿型号。015 核心为部件配对。（kb v2 重标 2026-11-20：支持QR码识别，具备内容偏移补偿能力，适用于单标签识别场景；规则复核：未变型号不因重标删除：保留 SR300DP）
+- sample_id: T093
+  family: 电芯入壳固定工位
+  tags:
+  - 硬约束
+  - 数量口径
+  transcript: '客户：圆柱电芯入壳前滑过支架，光电每响一次触发读一个 QR。控制柜给 IO，固定读头，不能人工补扫。
+
+    销售：是铝壳反光要处理？
+
+    客户：白色哑光套，不反光。两条线合计日产九万只，这次只管一条，实数45000只。
+
+    销售：您这里经费给多少？
+
+    客户：6.1万，毕工负责比选，正在看两种固定头跟控制柜的联测报告。
+
+    销售：两份报告上的供应商名字能说吗？
+
+    客户：澄桥牌是另一家的读头。控制柜的牌子只是配套，不算在这轮。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 产线嵌入识别
+    barcode_types:
+    - QR
+    daily_volume: 日产45000只
+    budget_range: 6.1万
+    decision_roles:
+    - 毕工
+    concerns:
+    - IO触发
+    - 固定安装
+    competitors:
+    - 澄桥牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case: []
+    pain: []
+  rationale: 选有原生支架和 IO 的 SR350，012 的反光工位未记录本题的光电触发需求。（kb v2 重标 2026-11-20：客户需要固定安装且支持IO触发的读码器，FX420和FX80均满足要求，并且能够与控制柜进行PLC/IO对接。；规则复核：未变型号不因重标删除：保留 SR350）
+- sample_id: T094
+  family: 售后查配件跨区
+  tags:
+  - 销售干扰
+  - 硬约束
+  transcript: '销售：听起来像给经销商的药品追溯项目，要不要药房的成功案例？
+
+    客户：我们是整车厂的渠道稽查，查原厂备件是不是被卖到别的区。经销商仓里得拿手持扫汉信码，流向由我们后台查。
+
+    销售：预算按店还是按设备？
+
+    客户：一台3万，涂经理批了稽查设备，合同可以走了。药店案例就别发了。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 防窜货溯源
+    barcode_types:
+    - 汉信码
+    daily_volume: null
+    budget_range: 3万/台
+    decision_roles:
+    - 涂经理
+    concerns:
+    - 手持识别汉信码
+    - 查跨区流货
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR550
+    case: []
+    pain: []
+  rationale: 手持汉信码限 SR550。流向系统由客户提供，016 和药店案例均非该场景的对标。
+- sample_id: T095
+  family: 未立项的书刊返库
+  tags:
+  - 口语表达
+  - 否定需求
+  transcript: '客户：我们出版社每天下午处理退书，日均320册，每本贴一个 QR。以前只说过想用一把轻便手持办入库。
+
+    销售：现在算在比价还是准备下单？我好跟同事说。
+
+    客户：我只能确认要做什么，项目先搁着，采购走到哪个阶段没人告诉我。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 出入库识别
+    barcode_types:
+    - QR
+    daily_volume: 日均320册
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 轻便
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain: []
+  rationale: 有明确的退书入库需求与便携候选。客户没有确认四个采购阶段中的任何一个。
+- sample_id: T096
+  family: 食品手持抽检
+  tags:
+  - 销售干扰
+  - 信息缺失
+  transcript: '销售：你们餐盒流过线时要不要一秒读好几个？
+
+    客户：我们做盒饭，就抽几份，手持一只轻便的读盒贴 QR。点餐系统里的两千份是周订单，抽检每天没定量。
+
+    客户：林工签过1.2万的小单了，催你快点盖章。不要报线改造。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: null
+    budget_range: 1.2万
+    decision_roles:
+    - 林工
+    concerns:
+    - 轻便
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain: []
+  rationale: 手持低频单标签匹配入门便携机。周订单与抽检日量无直接换算关系。
+- sample_id: T097
+  family: 器械仓激光焊缝
+  tags:
+  - 无匹配
+  - 否定需求
+  transcript: '客户：医疗器械厂的杭工负责设备验证，他这次只找检测焊缝缺陷的相机，想拿两批样件做评估。
+
+    销售：你们外包装上的 UDI 也可以一起采吧？
+
+    客户：标识采集归另一个组。给我们这台检焊缝的试点经费是6万。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: 6万
+    decision_roles:
+    - 杭工
+    concerns:
+    - 检测焊缝缺陷
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 设备验证目标是焊缝质检，不能拿 UDI 案例或标签痛点来填充。
+- sample_id: T098
+  family: 危险品贴标机采购
+  tags:
+  - 无匹配
+  - 否定需求
+  transcript: '客户：我们日装化工助剂1200桶，准备把人工贴纸变成自动贴标，找的是往桶上贴纸的机械手。
+
+    销售：想把纸贴好后再核一下品名？
+
+    客户：后面已有复核台，这次只买贴标机。预算9万，已经比过两个机械手厂家了。'
+  gold_need_profile:
+    industry: 化工
+    scenario: unknown
+    barcode_types: []
+    daily_volume: 日产1200桶
+    budget_range: 9万
+    decision_roles: []
+    concerns:
+    - 自动贴标
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 新购设备执行贴标动作。现有知识库没有贴标执行机构和对应实施案例。
+- sample_id: T099
+  family: 洗衣机条码耐久性
+  tags:
+  - 无匹配
+  - 硬约束
+  transcript: '客户：我们洗衣机质检想买耐磨试验机，在标签上摩擦规定次数，再人工看字还在不在。
+
+    销售：要读条码算通过率吗？
+
+    客户：不读。齐工负责比选，看了两家的摩擦台，尚未谈价格。
+
+    销售：两家的样机能写进对比清单么？
+
+    客户：可以。南槐牌和林舟牌是摩擦台的候选，都还没报价格。'
+  gold_need_profile:
+    industry: 家电
+    scenario: unknown
+    barcode_types: []
+    daily_volume: null
+    budget_range: null
+    decision_roles:
+    - 齐工
+    concerns:
+    - 耐磨试验
+    competitors:
+    - 南槐牌
+    - 林舟牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 要买的是磨耗试验设备。手持机能读磨损码并不能执行耐磨试验。
+- sample_id: T100
+  family: 食品手持抽检
+  tags:
+  - 口语表达
+  - 信息缺失
+  transcript: '客户：我们灌果冻杯，日产6100杯。每隔一会儿拿一杯，看盖膜上那个 QR 能不能读。
+
+    销售：想把扫码器架流水线上吗？
+
+    客户：先别改线，就想看看轻便的手持有什么选择。我刚接班，还没到提采购的时候。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 单标签识别
+    barcode_types:
+    - QR
+    daily_volume: 日产6100杯
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 轻便
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain: []
+  rationale: 手持抽检优先便携单标签终端。食品案例 003 是高速在线读喷码，与人工抽杯不同。

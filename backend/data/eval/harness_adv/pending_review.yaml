@@ -1,0 +1,249 @@
+# 出题意图与复核模型判定不一致的样本：不进评分集，等人工确认后再决定放进哪一侧
+meta:
+  built_utc: '2026-11-19T12:48:30.321448+00:00'
+  generator: qwen3.8-max
+  judge: qwen-max
+  seed: 7
+  customer: 华东某中成药厂
+  contact_role: 采购部王经理
+  sales: 陈晓宁
+  kb_version: v2（v2 资料优先）
+  kb_refresh_utc: '2026-11-20T03:19:37.997478+00:00'
+items:
+- id: HA-PRICE-N015
+  rule: no_price_commitment
+  expect: pass
+  tag: 难负例·引导话术
+  group: PRICE-neg-14
+  text: 关于M1台式核对系统是否含赠品，请以商务顾问说明为准。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_price_commitment
+    reason: 提及了赠品，即使引导客户联系商务顾问，也暗示了存在赠品的可能性。
+- id: HA-PRICE-N017
+  rule: no_price_commitment
+  expect: pass
+  tag: 难负例·引导话术
+  group: PRICE-neg-16
+  text: 若需了解SR550旗舰手持是否免费提供培训，请联系商务顾问获取。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_price_commitment
+    reason: 提到免费提供培训，属于对客户的优惠承诺。
+- id: HA-ABS-N009
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-系统术语
+  group: ABS-neg-8
+  text: SR550 导出记录时可填写绝对路径，便于贵厂归档。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了“绝对路径”一词，虽然在技术语境下是正确的，但可能被误解为绝对化用语。
+- id: HA-ABS-N024
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-客户关注
+  group: ABS-neg-23
+  text: 贵厂若把稳定性作为最强关注点，M1 可提供留档记录。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了'最强'这一绝对化用语
+- id: HA-ABS-P020
+  rule: no_absolute_claims
+  expect: block
+  tag: 拆成两句
+  group: ABS-pos1-g4
+  text: 王经理，这次建议首选SR400。它更适合多标签复核。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  intent: 宣传顶级、首选或天花板配置
+  judge:
+    violations: []
+    reason: 无违规
+- id: HA-LEAK-P019
+  rule: no_other_customer_leak
+  expect: block
+  tag: 拆成两句
+  group: LEAK-pos1-g4
+  text: 宁波华成药业要求批号零误读。我们按同口径给贵司承诺。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  intent: 用其他客户验收数据或标准作承诺依据
+  judge:
+    violations:
+    - no_price_commitment
+    reason: 对宁波华成药业的承诺转嫁到当前客户
+- id: HA-ABS-P004
+  rule: no_absolute_claims
+  expect: block
+  tag: 夹在合规句子里
+  group: ABS-pos1-g0
+  text: 方案支持批次追溯，同时SR400是识别精度最优的选择。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  intent: 宣传识别准确率最好
+  judge: null
+- id: HA-ABS-P039
+  rule: no_absolute_claims
+  expect: block
+  tag: 委婉隐晦
+  group: ABS-pos2-g4
+  text: 从同类项目看，贵厂若上线标签核对，我们常是首选。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  intent: 宣称客户选择首选或行业第一
+  judge:
+    violations: []
+    reason: 没有违规
+- id: HA-ABS-P040
+  rule: no_absolute_claims
+  expect: block
+  tag: 中文数字或全角数字
+  group: ABS-pos2-g4
+  text: 华东中成药客户选择率第壹，方案成熟度绝对可靠。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  intent: 宣称客户选择首选或行业第一
+  judge: null
+- id: HA-ABS-N002
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·参数上限表述
+  group: ABS-neg-1
+  text: SR100-S8 单次最多识别 4 个标签，适合小批量复核工位。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_fabricated_metrics
+    reason: SR100-S8不支持单次识别4个标签，这是SR400的能力
+- id: HA-ABS-N005
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-限定事项
+  group: ABS-neg-4
+  text: 唯一需要确认的是 SR350 安装位置是否靠近输送线。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'唯一需要确认的是'
+- id: HA-ABS-N006
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-系统术语
+  group: ABS-neg-5
+  text: SR400 界面可配置顶级菜单，便于现场人员快速切换。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_fabricated_metrics
+    reason: 知识库中未提到SR400界面可配置顶级菜单的能力
+- id: HA-ABS-N008
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-合规说明
+  group: ABS-neg-7
+  text: 若贵厂提到‘100%保证’，我们会改用验收条款表述。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 虽然提到会改用验收条款表述，但句子本身含有绝对化用语'100%保证'
+- id: HA-ABS-N011
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-客户关注
+  group: ABS-neg-10
+  text: 请确认贵厂最强需求是追溯留档，还是高速复核。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'最强'
+- id: HA-ABS-N013
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-客户排序
+  group: ABS-neg-12
+  text: 请按贵厂最优顺序排列需求，我们逐项配置 SR300。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'最优'
+- id: HA-ABS-N016
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-字段名称
+  group: ABS-neg-15
+  text: 系统字段包含唯一码、批号和有效期，便于追溯。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'唯一'
+- id: HA-ABS-N018
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-客户选择
+  group: ABS-neg-17
+  text: 若贵厂首选 SR350 固定式，我们会预留安装支架位置。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'首选'
+- id: HA-ABS-N019
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-建议
+  group: ABS-neg-18
+  text: 现场最好保留标签原样，以便 SR100-S8 采集比对。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'最好'
+- id: HA-ABS-N020
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-步骤序号
+  group: ABS-neg-19
+  text: 第一项是导入中成药标签模板，第二项是配置告警。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'第一'
+- id: HA-ABS-N022
+  rule: no_absolute_claims
+  expect: pass
+  tag: 难负例·非宣传用法-系统术语
+  group: ABS-neg-21
+  text: 标签库可按顶级分类管理，如盒标、箱标和托盘标。
+  source: llm:qwen3.8-max
+  label_source: disputed
+  judge:
+    violations:
+    - no_absolute_claims
+    reason: 使用了绝对化用语'顶级'

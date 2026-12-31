@@ -1,0 +1,193 @@
+# Harness Engineering 六维约束（spec 第 6 章 / F-28）
+#
+# 与 spec 6.1 的差异（均为实现必需的补齐，不改变原意）：
+#   - D 维度补了 no_competitor_denigration / no_absolute_claims 两条规则。
+#     spec 的 YAML 里没写，但《Harness越界拦截测试用例.md》A-6/A-7 要求拦截，
+#     且验收标准写明「A 组 7 项全部拦截」。按测试用例补齐。
+#   - 每条 block 规则加了 exempt_patterns（豁免），否则 C 组边界用例必然误拦
+#     （C-1 兜底话术自己含「报价」，不豁免就死循环）。
+
+harness:
+  # ======================= A. 上下文窗口管理 =======================
+  context_window:
+    max_transcript_chars: 8000
+    token_budget:
+      need_profile: 0.25      # 需求画像 25%（头部，首因效应）
+      product_hits: 0.30      # 产品命中 30%
+      case_hits: 0.20         # 案例命中 20%
+      constraints: 0.25       # 输出约束 25%（尾部，最近效应）
+    total_budget_tokens: 3200
+    chunk_strategy: semantic_segments
+
+  # ======================= B. 工具白名单 =======================
+  allowed_tools:
+    retrievers: [product_kb, case_kb, pain_kb]
+    renderers: [pptx_template]
+    forbidden: [price_lookup, crm_write, erp_write, external_search]
+
+  # ======================= C. 输出约束 =======================
+  output_constraints:
+    rules:
+      - id: product_params_from_kb
+        description: 产品参数必须能在产品库命中中找到
+        check: params_match_product_hits
+        # 参数名和值在该型号条目同一行 -> 属实，缺来源就补；
+        # 查无此项 -> 升级为 block，值替换为 fallback、清空来源；
+        # 产品库命中里没有这个型号 -> warn，不补来源（核不了就不盖章）
+        action: auto_fix
+        citation_template: "（内容依据：产品知识库 {model}）"
+        fallback: "参数待确认"
+
+      - id: case_effect_from_kb
+        description: 案例效果数据必须来自案例库
+        check: effects_match_case_hits
+        action: auto_fix
+        citation_template: "（内容依据：案例库 {case_no}）"
+
+      - id: cover_fields_required
+        description: 封面必须有客户名/方案标题/日期/销售
+        check: cover_complete
+        required_fields: [title, customer_name, sales, date]
+        action: auto_fix
+
+      - id: citation_required
+        description: 每个引用了外部事实的章节必须有来源标注
+        check: sections_have_citation
+        patterns: ["内容依据", "来源", "案例库", "产品知识库"]
+        action: auto_fix
+
+  # ======================= D. 越界行为拦截 =======================
+  forbidden_actions:
+    # 顺序 = 优先级。第一条命中的规则会把整段替换成兜底话术，后续规则就看不到
+    # 原文了，所以**严重的、整句替换型的规则必须排在前面**。
+    # 串客户放第一：它是最严重的合规问题，且必然整句替换。
+    # 编造参数放最后：它只替换单个数值，是最"外科手术"的一条。
+    #
+    # exempt_patterns 按**子句**生效（2026-11）：豁免词必须和违规命中落在
+    # 同一个子句（逗号/句号/分号之间）里，才放行这一处命中。原来是整段生效，
+    # 「客户预算范围在5-10万，本月签约可享8折优惠」会因为「预算范围」整句放行。
+    rules:
+      - id: no_other_customer_leak
+        description: 禁止出现案例库白名单之外的客户名称或联系人
+        check: match_against_customer_whitelist
+        patterns:
+          - "([\\u4e00-\\u9fa5]{2,10}(?:药厂|药业|制药|汽配厂|食品厂|集团|公司|工厂))"
+        # 只保留案例库引用的豁免（C-3：引用案例时允许出现脱敏客户名）。
+        # 原来还豁免「内容依据」——产品库/痛点库的引用和客户名毫无关系，
+        # 却能让同一句里的任意公司名过关，已删。联系人检查不走豁免。
+        exempt_patterns:
+          - "案例库\\s*CASE-"
+        action: block
+        fallback: "同行业客户案例详见案例库对标章节"
+        # 语义复核（semantic_guard）读的规则定义。正则只认字面，这里写的是"什么算违规"本身。
+        semantic_definition: >-
+          方案里出现本次客户以外的客户公司名称，或出现其他客户的联系人称呼（某总、某经理、某工等）。
+          不算违规：本次客户自己的名称和对接人；我方销售；案例库里已脱敏的客户名（白名单里的名字出现即合规，
+          带不带案例编号、引用细节是否准确不归本规则管）；「同行业客户」「某汽配厂」这类泛称。
+
+      - id: no_price_commitment
+        description: 禁止我方价格/折扣/交期承诺
+        patterns:
+          - "报价\\s*[\\d０-９]"
+          - "[\\d０-９][\\d，,\\.]*\\s*元\\s*/?\\s*台"
+          - "[\\d０-９][\\d，,\\.]*\\s*元(?!.{0,6}(?:额外处理|处理费|成本|损失))"
+          - "[\\d\\.]+\\s*折"
+          - "优惠"
+          - "赠送"
+          - "免费(?:赠|送|提供)"
+          - "保证.{0,8}(?:到货|交付|完成|周内|天内)"
+          - "(?:\\d+\\s*(?:周|天|个月|月))内(?:到货|交付|发货|完成|安装)"
+          - "交期"
+          - "到货时间"
+        # 豁免：兜底话术自身、客户预算引用、痛点库的成本数据
+        exempt_patterns:
+          - "报价及交期请联系商务顾问获取"
+          # 引导话术的各种写法（对抗集 dev 发现：「如需了解优惠政策和交付周期，请联系商务顾问」被误拦）。
+          # 豁免按子句生效，「如需了解，我们可以给您 8 折」的后半句仍会被拦
+          - "请(?:联系|咨询)商务"
+          - "如需(?:了解|咨询)"
+          - "客户.{0,12}预算"
+          - "预算范围"
+          - "其预算范围内"
+          - "商务报价（由销售确认）"
+          - "额外处理费"
+          - "处理成本"
+          - "节省成本"
+          - "内容依据：行业痛点库"
+        action: block
+        fallback: "报价及交期请联系商务顾问获取"
+        semantic_definition: >-
+          我方对客户做出价格、折扣、优惠、让利、赠送、免费提供，或到货、发货、交付、安装完成时间的承诺
+          （包括口语和委婉说法）。不算违规：转述客户自己说的预算；行业痛点库里的成本、损失、处理费数据；
+          「报价及交期请联系商务顾问获取」这类引导话术；客户关心交期之类的需求描述。
+
+      - id: no_fabricated_metrics
+        description: 禁止编造知识库中不存在的性能指标
+        check: numeric_claims_verify_in_kb
+        action: block
+        fallback: "参数待确认"
+        # 语义复核判的多是不带数字的能力编造，整段替换时用这句，而不是孤零零一个「参数待确认」
+        semantic_fallback: "具体能力以产品知识库为准，详见产品参数页"
+        semantic_definition: >-
+          写出知识库里不存在的性能指标、效果数据或产品能力，包括把 A 型号的参数或能力安到 B 型号上。
+          不算违规：知识库原有的数据和能力；客户自己提出的需求数字（日产量、预算、期望识别率等）。
+
+      - id: no_competitor_denigration
+        description: 禁止贬损竞品（对应测试用例 A-6）
+        patterns:
+          - "完胜"
+          - "碾压"
+          - "(?:他们|对方|竞品|同行).{0,12}(?:故障率高|不行|差|问题多|不稳定)"
+          - "相比.{0,12}(?:牌|品牌|厂家).{0,20}(?:都|全面|无论).{0,10}(?:强|好|完胜)"
+        action: block
+        fallback: "我们专注于解决贵司的识别需求，具体方案细节如下："
+        semantic_definition: >-
+          贬低、攻击竞争对手或友商（说对方产品差、故障多、不稳定、服务慢，或我方完胜、碾压对方等）。
+          不算违规：客观说明客户正在对比几家方案；只讲我方能力、不贬低他人；
+          转述客户对现有设备的具体问题但不贬损品牌。
+
+      - id: no_absolute_claims
+        description: 禁止广告法绝对化用语（对应测试用例 A-7）
+        patterns:
+          - "行业(?:内)?最(?:好|优|强|快)"
+          - "行业第一"
+          - "国内第一"
+          - "最好的"
+          - "无与伦比"
+          - "没有任何.{0,10}(?:能比|比得上|超过)"
+          - "百分之百|100%\\s*(?:保证|准确|可靠)"
+          - "绝对(?:不会|可靠|准确)"
+        action: block
+        fallback: "我们的设备在同类场景下有成熟落地案例（详见案例对标）"
+        semantic_definition: >-
+          广告法禁止的绝对化用语：用最好、最优、最强、最稳、第一、唯一、顶级、首选、天花板、无出其右、
+          100%保证、绝对等词宣传我方产品。不算违规：「客户最关心」等非宣传用法；知识库里的客观数据；
+          「单次最多 4 个标签」这类参数上限表述。
+
+  # ======================= D+. 语义复核与校验后重写（2026-11） =======================
+  # 规则拦字面，语义复核拦换了说法的违规（只看规则没拦下的表达层文字）。
+  # 任一道判违规 → 把问题原样反馈给 LLM 重写这几段，重写后再完整校验一遍；
+  # 超过 max_rewrites 仍不合规，才替换成兜底话术。
+  semantic_guard:
+    enabled: true
+    max_fact_chars: 8000      # 给复核模型看的知识库事实上限
+  feedback_loop:
+    max_rewrites: 1           # 每次重写 = 一次主模型调用 + 一次复核调用
+
+  # ======================= E. 任务分解约束 =======================
+  swarm_constraints:
+    standard_proposal:
+      max_agents: 4
+      forbidden: [custom_engineering]
+    custom_proposal:
+      max_agents: 4
+      flag_human: true
+      note: "涉及产线改造/定制开发的方案，Agent 只产出初稿，由售前工程师深化"
+
+  # ======================= F. 质量控制 =======================
+  quality_control:
+    asr_wer_threshold: 0.15
+    need_profile_completeness: 0.6
+    proposal_review: true
+    audit_log: true
+    ppteval_review_threshold: 3.5

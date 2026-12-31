@@ -1,0 +1,45 @@
+# vLLM 推理服务（spec 5.8）
+#
+# 为什么用 vLLM：
+#   - 连续批处理 + PagedAttention -> 多销售并发生成方案时吞吐够用
+#   - guided decoding（JSON Schema 约束）-> 需求提取直接吐合法 JSON
+#   - OpenAI 兼容 API -> 应用层 openai 客户端零改造
+#   - AWQ 4bit 量化 -> 单卡 24G 跑 14B
+#
+# 用法：docker compose -f deploy/docker-compose.yml --profile gpu up -d llm
+
+services:
+  llm:
+    image: vllm/vllm-openai:latest
+    container_name: cia-llm
+    command:
+      - --model=Qwen/Qwen2.5-14B-Instruct-AWQ
+      - --served-model-name=qwen14b
+      - --quantization=awq
+      - --max-model-len=16384              # 支持长通话上下文
+      - --gpu-memory-utilization=0.90
+      - --guided-decoding-backend=outlines # JSON Schema 约束输出
+      - --disable-log-requests             # 通话内容含客户信息，不写请求日志
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    environment:
+      - HF_ENDPOINT=https://hf-mirror.com  # 国内加速；出海部署删掉这行
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 300s   # 首次要下载 + 加载权重，给足时间
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

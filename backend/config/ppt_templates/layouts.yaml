@@ -1,0 +1,128 @@
+# 布局类型库（PPTAgent Stage I 的产物，spec 5.6 / F-18）
+#
+# 真实流程：采集公司历史优秀方案 PPT → 解析每页布局 → 归纳布局类型
+#           → 提炼 content_schema。ppt_inducer.py 负责这一步。
+# 本文件是"归纳结果"的落地形态，也是没有历史 PPT 时的冷启动默认值。
+
+version: "1.0"
+
+# 页面几何（EMU 换算见 ppt_renderer.py；这里用厘米，便于人工调）
+canvas:
+  width_cm: 33.87        # 16:9
+  height_cm: 19.05
+  margin_cm: 1.6
+  title_height_cm: 2.2
+  footer_height_cm: 1.0
+
+layouts:
+  cover:
+    kind: functional
+    purpose: 开场，建立专业感
+    content_schema:
+      title: {required: true, max_chars: 30}
+      customer_name: {required: true, max_chars: 24}
+      sales: {required: true, max_chars: 12}
+      date: {required: true, max_chars: 12}
+    max_bullets: 0
+
+  toc:
+    kind: functional
+    purpose: 让客户知道方案讲几件事
+    content_schema:
+      title: {required: true, max_chars: 12}
+      items: {required: true, max_items: 8, max_chars: 24}
+    max_bullets: 8
+
+  section_transition:
+    kind: functional
+    purpose: 章节切换，控制节奏
+    content_schema:
+      section_no: {required: true, max_chars: 4}
+      section_title: {required: true, max_chars: 20}
+    max_bullets: 0
+
+  bullets:
+    kind: content
+    purpose: 纯文本要点页
+    content_schema:
+      title: {required: true, max_chars: 28}
+      bullets: {required: true, max_items: 6, max_chars: 46}
+      citation: {required: true, max_chars: 60}
+    max_bullets: 6
+
+  key_value:
+    kind: content
+    purpose: 参数/字段类内容（需求理解、产品参数）
+    content_schema:
+      title: {required: true, max_chars: 28}
+      # max_items 按正文框实际容量定：框高 12.65cm / 行高 0.875cm(16pt) ≈ 14 行，
+      # 每条 ≤52 字在 30.67cm 宽下正好 1 行，所以 8 条留足余量。
+      # 曾经是 6，导致「推荐产品配置」页（型号+台数+参数=7~8 条）被静默截断。
+      rows: {required: true, max_items: 8, max_chars: 52}
+      citation: {required: true, max_chars: 60}
+    max_bullets: 8
+
+  table:
+    kind: content
+    purpose: 对比类内容（多方案对比 F-23）
+    content_schema:
+      title: {required: true, max_chars: 28}
+      headers: {required: true, max_items: 4}
+      rows: {required: true, max_items: 6}
+      citation: {required: true, max_chars: 60}
+    max_bullets: 6
+
+  ending:
+    kind: functional
+    purpose: 收尾 + 下一步行动
+    content_schema:
+      title: {required: true, max_chars: 16}
+      next_steps: {required: true, max_items: 5, max_chars: 40}
+    max_bullets: 5
+
+# 六段式 -> 章节定义（planner 依此排大纲）
+# 注意：字段名用 section_no 而不是 no —— YAML 1.1 会把裸 no 解析成布尔 False。
+#
+# extra_pages：一个章节可以排多页（spec 5.6 planner 的职责就是"排几页"）。
+# 章节编号/过渡页不变，六段式叙事结构不受影响。
+sections:
+  - section_no: "01"
+    key: need_understanding
+    title: 客户需求理解
+    layout: key_value
+    # 行业读码难点（定性，痛点库里带「成因」的条目）：讲清客户为什么读不出来、
+    # 对设备有什么要求——是选型的前提，所以挨着需求页，而不是放到量化价值里
+    extra_pages:
+      - {key: industry_difficulties, title: 行业读码难点与成因, layout: key_value}
+  - section_no: "02"
+    key: product_config
+    title: 推荐产品配置
+    layout: key_value
+    # 「为什么适合」和配套型号必须单独一页：和参数挤在一页时排在最后，
+    # 一定会被 max_items 截掉——而适配理由恰恰是方案的说服力所在（spec 5.5），
+    # 参数只是支撑材料。参数一页、论证一页，也更接近销售真实的讲法。
+    extra_pages:
+      - {key: product_match, title: 选型适配理由, layout: bullets}
+  - {section_no: "03", key: case_reference,     title: 同行业案例对标, layout: bullets}
+  - {section_no: "04", key: value_summary,      title: 量化价值总结, layout: bullets}
+  - {section_no: "05", key: next_steps,         title: 下一步行动,   layout: ending}
+
+# 功能页自动插入规则（F-19）
+functional_rules:
+  cover_first: true
+  toc_after_cover: true
+  section_transition_before_each: true
+  ending_last: true
+
+# 视觉规范（Design 维度的代码层检查以此为准）
+style:
+  font_title: 微软雅黑
+  font_body: 微软雅黑
+  size_title_pt: 30
+  size_section_pt: 36
+  size_body_pt: 16
+  size_citation_pt: 10
+  color_primary: "1F4E79"
+  color_accent: "2E75B6"
+  color_text: "333333"
+  color_muted: "808080"

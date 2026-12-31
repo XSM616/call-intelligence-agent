@@ -1,0 +1,644 @@
+# v1 dev · 合成售前通话片段及参考标注。产品参考集合已按 kb v2 重标并经规则复核。
+
+- sample_id: D001
+  family: 药厂追溯码核验
+  tags:
+  - 客户更正
+  - 数量口径
+  transcript: '客户：药厂这边经销商退回来的小盒要逐盒查库验真，操作员两只手拆盒，桌上的机器自己看 DataMatrix 才行。
+
+    销售：我在记录里看到一天3200盒、设备费八万。
+
+    客户：数量多了个零，退样日均320盒。八万是换包装的钱，核验台这项预算2.8万。韩工负责验收，等三个批次都试完再定。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均320盒
+    budget_range: 2.8万
+    decision_roles:
+    - 韩工
+    concerns:
+    - 查库验真
+    - 免手持
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-001
+    pain: []
+  rationale: 取退样工位数量及其预算。M1 有桌面免手持和查库能力。001 可对标药厂追溯码采集环节。（kb v2 重标 2026-11-20：客户需要免手持的设备，支持DataMatrix码制，并且适用于药品追溯码查询。SR550和SR300-S10均能满足需求。；规则复核：硬约束「免手持」：知识库原文不支持，移除 SR300-S10、SR550；硬约束「免手持」：按条目原文补入 SR350、FX420、FX80）
+- sample_id: D002
+  family: 药厂追溯码核验
+  tags:
+  - 术语噪声
+  - 否定需求
+  transcript: '销售：退回来的药准备在哪儿核？
+
+    客户：是我们制药厂的退货库，先拿扣德128扫盒上的追溯马，到系统里核。我得推车逐排走，不能摆高拍仪。
+
+    销售：是要现在报采购吗？
+
+    客户：还在打听做法，给我看手持核验的就行。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 追溯码查询
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 手持核验
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR550
+    case:
+    - CASE-2025-001
+    pain: []
+  rationale: 近音词指 Code128 和追溯码，移动作业排除桌面 M1，药厂追溯项目可参照 001。
+- sample_id: D003
+  family: 汽配非读码计量
+  tags:
+  - 无匹配
+  - 销售干扰
+  transcript: '销售：我要不要配上扫码的读头，一并给个报价？
+
+    客户：我们车用轴套日产6800件，工单和码都由老系统管。只要动态称重，看看漏没漏放垫圈。
+
+    客户：已经在比三张秤的报价了，扫码的不用报。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: unknown
+    barcode_types: []
+    daily_volume: 日产6800件
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 动态称重
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 此轮采购仅涉及秤，产量与比价阶段可提取，三库均缺少称重相关记录。
+- sample_id: D004
+  family: 药房退药查去向
+  tags:
+  - 口语表达
+  - 常规
+  transcript: '客户：我们连锁药房收顾客退药，一天大概180盒。想用柜台电脑扫 QR 去追溯库查原发货门店，看看是不是跨区卖的。
+
+    销售：是门店到货一箱箱查吗？
+
+    客户：不是，是追退货的去向。范经理做决定，正在比较两个台式查库方案。'
+  gold_need_profile:
+    industry: 药品流通
+    scenario: 防窜货溯源
+    barcode_types:
+    - QR
+    daily_volume: 日均180盒
+    budget_range: null
+    decision_roles:
+    - 范经理
+    concerns:
+    - 查跨区流货
+    competitors: []
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-S10
+    - SR550
+    case:
+    - CASE-2025-008
+    pain: []
+  rationale: 桌面查库指向 M1，案例 008 有窜货投诉处理记录。痛点 10、11 与退药溯源无直接关系。（kb v2 重标 2026-11-20：客户需要通过扫描QR码进行药品追溯查询，SR550和SR300-S10均支持QR码识别，并适用于药品追溯场景。）
+- sample_id: D005
+  family: 肥皂灌模出件
+  tags:
+  - 术语噪声
+  - 硬约束
+  transcript: '客户：我们肥皂厂在包膜线出口架读头，酷儿码过光电就发 IO，没信号不采，产线节帕不能乱。
+
+    销售：做品牌防窜货吗？
+
+    客户：没这项，就读一个码回给控制器。日产33000块，4.2万先测一条线，等两班的节拍数据。'
+  gold_need_profile:
+    industry: 日化
+    scenario: 产线嵌入识别
+    barcode_types:
+    - QR
+    daily_volume: 日产33000块
+    budget_range: 4.2万
+    decision_roles: []
+    concerns:
+    - IO触发
+    - 节拍同步
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-014
+    pain: []
+  rationale: SR350 的固定 IO 对应该线，014 可对标日化线体安装和节拍，客户没有防窜货需求，痛点 20 不引用。（kb v2 重标 2026-11-20：客户需要产线嵌入式固定安装读码，支持IO触发和节拍同步，且识别QR码。SR350、FX420和FX80均能满足需求。）
+- sample_id: D006
+  family: 连续班次库房收货
+  tags:
+  - 硬约束
+  - 常规
+  transcript: '客户：我们电池工厂收电解液箱，来料时一箱扫一个 PDF417，日均125箱。验收班连干12小时，采购条件是明确写明连续使用12小时。
+
+    销售：接触化工溶剂或电芯金属反光吗？
+
+    客户：都不碰，纸箱在外仓收，电池线在隔壁。先找满足续航的资料，还在了解。'
+  gold_need_profile:
+    industry: 新能源电池
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均125箱
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 续航12小时
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-W40
+    case: []
+    pain: []
+  rationale: 库房任务的 PDF417 和续航约束同时指向 W40。来料收货无需引用电芯、化工数据。
+- sample_id: D007
+  family: 车辆铭牌防水洗车
+  tags:
+  - 硬约束
+  - 信息缺失
+  transcript: '客户：我们整车厂洗车检查线，验车员扫一张车架铭牌 Code128，要求手里的机子可整机水洗。
+
+    销售：现在是铭牌反光、暗光识别差，还是别的问题？
+
+    客户：码一直好读，就是清洗规程要求机子也冲。先研究规格，还没列数量和预算。'
+  gold_need_profile:
+    industry: 汽车整车
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 可水洗
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300DP
+    case: []
+    pain: []
+  rationale: 水洗能力有 SR300DP 的明确证据。湿作业规定本身不能当成发生结露或反光失败。
+- sample_id: D008
+  family: 连续班次库房收货
+  tags:
+  - 数量口径
+  - 销售干扰
+  transcript: '客户：我们是五金批发仓，进货扫 PDF417，一天1300箱，两班交接不能充电，要求明确连续工作12小时。
+
+    销售：商务报过全套十二万，可以记预算吧？
+
+    客户：那是你们的含服务报价。我能批的单台设备价是八千到一万元，总额没定。
+
+    销售：哪家来做对照？
+
+    客户：程经理负责比选，手边有檀舟牌那台，要并排跑12小时。
+
+    销售：如果能满足续航，单价超一万但整包便宜呢？
+
+    客户：程经理批的是单台价区间，核价时也是按台看。请在方案里把服务费另列。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均1300箱
+    budget_range: 0.8-1万/台
+    decision_roles:
+    - 程经理
+    concerns:
+    - 续航12小时
+    competitors:
+    - 檀舟牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-W40
+    case: []
+    pain: []
+  rationale: 项目报价与客户预算分开，区间折成万元并保留单台口径。W40 明示所需续航和码制。
+- sample_id: D009
+  family: 药厂追溯码核验
+  tags:
+  - 跨行业对标
+  - 硬约束
+  transcript: '客户：我们制药厂准备在质管桌上放高拍仪，双手翻小盒，看 DataMatrix 去追溯库验真。先了解可行性。
+
+    销售：想看工厂案例还是门店案例？
+
+    客户：两种都行。药厂的追溯认码、药房或配送收货怎么查库都给我，当技术参考。痛点数字只认我们这个行业。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 免手持
+    - 查库验真
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-001
+    - CASE-2025-008
+    - CASE-2025-009
+    pain: []
+  rationale: 客户明确允许药厂及流通的追溯实绩，可用 001、008、009。免手持指向 M1，药厂量化痛点缺失。（kb v2 重标 2026-11-20：客户需要免手持的设备来查询DataMatrix追溯码，SR550和SR300-S10均支持DataMatrix码制，并适用于药品追溯码查询/核对场景。；规则复核：硬约束「免手持」：知识库原文不支持，移除 SR300-S10、SR550；硬约束「免手持」：按条目原文补入
+    SR350、FX420、FX80）
+- sample_id: D010
+  family: 同一仓库改验收口径
+  tags:
+  - 客户更正
+  - 硬约束
+  transcript: '客户：快递园区原先提过整托扫描，今天讨论的是异常件复点。一个包裹一次读一个 PDF417，重复号另外处理。
+
+    销售：预算表上那笔九万还有效吗？日量和先前整托点货的能通用吗？
+
+    客户：九万那份已经撤销。复点台日均240件，整个试点2.9万。
+
+    销售：只要能读 PDF417 就送样？
+
+    客户：移动手持，必须明写续航12小时，还要红外定位。荻舟牌的样机已经到了，看同班实测再选。
+
+    销售：我把对比表发给库管签字？
+
+    客户：何工做技术评审，季经理最后签。记录复点，不要再塞整托分拣的业绩。'
+  gold_need_profile:
+    industry: 电商物流
+    scenario: 单标签识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均240件
+    budget_range: 2.9万
+    decision_roles:
+    - 何工
+    - 季经理
+    concerns:
+    - 续航12小时
+    - 红外定位
+    competitors:
+    - 荻舟牌
+    purchase_stage: 对比
+  gold_retrieval:
+    product:
+    - SR300-W40
+    case: []
+    pain: []
+  rationale: W40 同时具备所需码制、12 小时续航及红外。004 的整托案例已被本次工位和客户明确排除。
+- sample_id: D011
+  family: 药厂追溯码核验
+  tags:
+  - 常规
+  - 硬约束
+  transcript: '客户：我在制药厂留样室。留样盒面上那个 DataMatrix，需要在电脑上查验追溯码；我们一天核450盒。
+
+    销售：人拿着机器走还是台上做？
+
+    客户：台上，必须免手持。我戴手套要翻留样册。金工负责验收，先让他拿样盒试一次，试点经费4万。'
+  gold_need_profile:
+    industry: 药品
+    scenario: 追溯码查询
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均450盒
+    budget_range: 4万
+    decision_roles:
+    - 金工
+    concerns:
+    - 免手持
+    - 查验追溯码
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR350
+    - FX420
+    - FX80
+    case:
+    - CASE-2025-001
+    pain: []
+  rationale: 台式查库和免手持对应 M1。药厂采集追溯码有案例 001，药厂痛点条目是占位。（kb v2 重标 2026-11-20：客户需要在台上免手持查验DataMatrix追溯码，且预算为4万。SR550支持DataMatrix与GS1-128，并具备OCR和批量扫描功能；SR300-S10也支持DataMatrix，适合高速产线单标签识别。两者均符合药品追溯码查询的需求。；规则复核：硬约束「免手持」：知识库原文不支持，移除
+    SR300-S10、SR550；硬约束「免手持」：按条目原文补入 SR350、FX420、FX80）
+- sample_id: D012
+  family: 汽配非读码计量
+  tags:
+  - 领域外
+  - 硬约束
+  transcript: '客户：我们做汽车轴套，日产800件，需要在线测量孔径，允差是图纸给的。卓工负责试验。
+
+    销售：零件上是不是还要读 DataMatrix？
+
+    客户：码已经有人读了。这7万只评估测孔仪，想先拿几件比测。'
+  gold_need_profile:
+    industry: 汽车零部件
+    scenario: unknown
+    barcode_types: []
+    daily_volume: 日产800件
+    budget_range: 7万
+    decision_roles:
+    - 卓工
+    concerns:
+    - 测量孔径
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 客户只采购尺寸计量设备，标签知识库无法支持这项任务。
+- sample_id: D013
+  family: 连续班次库房收货
+  tags:
+  - 硬约束
+  - 口语表达
+  transcript: '客户：我们是造纸厂，成品卷入库扫 PDF417，一天650卷。两班连着干，不设充电位，必须标明能连续用12小时。
+
+    销售：需要我带样机跑一轮？
+
+    客户：先寄规格页，我正了解可选的机器，试用还没立项。'
+  gold_need_profile:
+    industry: 其他
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均650卷
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 续航12小时
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-W40
+    case: []
+    pain: []
+  rationale: W40 明示该码制与 12 小时续航。库内没有造纸入库的案例、量化痛点。
+- sample_id: D014
+  family: 烟箱整板调拨
+  tags:
+  - 常规
+  - 口语表达
+  transcript: '客户：烟草中转库一板烟箱贴好朝哪边都有，一维码和 QR 两种。现在出库每件扫一遍，调拨车总等。
+
+    销售：想让点货员改成怎样操作？
+
+    客户：整板批扫，不再逐件点。日均86托，先试一周，费用压在7.5万。'
+  gold_need_profile:
+    industry: 烟草
+    scenario: 整托批量识别
+    barcode_types:
+    - QR
+    - 一维码
+    daily_volume: 日均86托
+    budget_range: 7.5万
+    decision_roles: []
+    concerns:
+    - 整托采集
+    - 多方向识别
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300C
+    - M1
+    case: []
+    pain:
+    - 痛点14
+  rationale: 整托候选有速查依据，烟草出库节拍对应 14。011 仍为逐件扫描，未示范整板批读。（kb v2 重标 2026-11-20：M1和SR300C均支持整托批量识别，适用于烟草中转库的出库场景，并且能够满足客户对于多方向识别的需求。；规则复核：未变型号不因重标删除：保留 SR300-W40）
+- sample_id: D015
+  family: 交接单有缺音
+  tags:
+  - 术语噪声
+  - 信息缺失
+  transcript: '客户：喂，能听清吗？我在车上，表上那个行业……[听不清]。
+
+    销售：行业我先空着，您说要读什么？
+
+    客户：交接的时候一次一张，扣德128。我拿着来回走，要便携。
+
+    销售：明白。这儿还有个六万还是十六万的数，算设备钱么？
+
+    客户：[杂音]……金额别填，我还要问负责的人。
+
+    销售：那我先记已经说清的，采购进度呢？
+
+    客户：进度那半句我也没听到，回去再联系。'
+  gold_need_profile:
+    industry: unknown
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 便携
+    competitors: []
+    purchase_stage: unknown
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain: []
+  rationale: 唯一确定的码制是 Code128，能按便携、单码推荐 SR100-S8，不凭缺音猜金额或阶段。
+- sample_id: D016
+  family: 面粉配料室粉尘
+  tags:
+  - 硬约束
+  - 口语表达
+  transcript: '客户：我们面包厂粉料间要换一把收货的枪。你上次问签长什么样，我拿袋子看过了，就一条 Code128。
+
+    销售：一天有几袋？整托拆开一起扫吗？
+
+    客户：日均360袋，一袋过一次。粉料越往下倒，码上面灰越多。
+
+    销售：把枪放在粉房外，工人拿着袋子过去呢？
+
+    客户：袋子太沉，得让枪跟着人。枪用了要按清洁规程整机水洗。
+
+    销售：我约个试产时间？
+
+    客户：先别排，我现在只想知道规格页哪款明确写了可水洗。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: 单标签识别
+    barcode_types:
+    - Code128
+    daily_volume: 日均360袋
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 可水洗
+    - 粉尘环境
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300DP
+    case: []
+    pain:
+    - 痛点E2
+  rationale: 可水洗条件直接指向 SR300DP，粉尘遮码可引 E2。食品喷码案例不对应。
+- sample_id: D017
+  family: 酸奶封口漏气
+  tags:
+  - 无匹配
+  - 否定需求
+  transcript: '客户：我们是酸奶厂，封口要查的是漏气，码上面的印字已经验完。日产22000杯。
+
+    销售：摄像头读到每个盖子的码能当检漏凭证吗？
+
+    客户：不能。3.1万是测试密封性的试点经费，先把漏气样杯给仪器厂试。
+
+    销售：供应商名单里有个岚河牌，它送的是码读头还是检漏仪？
+
+    客户：检漏仪，正在评样。别把你们的扫码设备和它列成同一个品类。'
+  gold_need_profile:
+    industry: 食品饮料
+    scenario: unknown
+    barcode_types: []
+    daily_volume: 日产22000杯
+    budget_range: 3.1万
+    decision_roles: []
+    concerns:
+    - 密封检漏
+    competitors:
+    - 岚河牌
+    purchase_stage: 评估
+  gold_retrieval:
+    product: []
+    case: []
+    pain: []
+  rationale: 采购评估对象是检漏仪，岚河牌参与该项目。食品漏喷案例不能证明封口检漏能力。
+- sample_id: D018
+  family: 器械库房背光货卡
+  tags:
+  - 口语表达
+  - 硬约束
+  transcript: '客户：医疗器械周转库每天进290箱，货架背光，举着机器半天对不上。我得有红外定位，箱面是 PDF417。
+
+    销售：客户是医院还是生产企业？
+
+    客户：是医疗器械配送，不做植入跟台。现在先看收货手持的规格。'
+  gold_need_profile:
+    industry: 医疗器械
+    scenario: 出入库识别
+    barcode_types:
+    - PDF417
+    daily_volume: 日均290箱
+    budget_range: null
+    decision_roles: []
+    concerns:
+    - 暗光环境
+    - 红外定位
+    competitors: []
+    purchase_stage: 了解
+  gold_retrieval:
+    product:
+    - SR300-W40
+    - SR300DP
+    case: []
+    pain:
+    - 痛点E1
+  rationale: 候选均支持 PDF417 及红外，E1 对应背光。跟台、UDI 改造案例并非仓库收货。（kb v2 重标 2026-11-20：客户需要支持PDF417码制，并且具备红外定位功能，适用于暗光环境。SR300-W40和SR550均符合这些要求。；规则复核：未变型号不因重标删除：保留 SR300DP；硬约束「红外辅助定位」：知识库原文不支持，移除 SR550）
+- sample_id: D019
+  family: 桶标沾清洗液
+  tags:
+  - 硬约束
+  - 数量口径
+  transcript: '客户：化工包装这边回收塑桶，洗桶后旧桶签沾着洗液，一次读一张 DataMatrix，日均540桶。枪身也要水洗。
+
+    销售：得配几种码一起比对？
+
+    客户：一种就够，别给我塞复核台。公司批了2.6万，等你把可水洗型号和合同一起发来。'
+  gold_need_profile:
+    industry: 化工
+    scenario: 单标签识别
+    barcode_types:
+    - DataMatrix
+    daily_volume: 日均540桶
+    budget_range: 2.6万
+    decision_roles: []
+    concerns:
+    - 可水洗
+    - 污损码识别
+    competitors: []
+    purchase_stage: 决策
+  gold_retrieval:
+    product:
+    - SR300DP
+    case: []
+    pain:
+    - 痛点19
+    - 痛点E2
+  rationale: SR300DP 明载可水洗并有污损码匹配资料。痛点 19 和 E2 提供污损背景，013 是出库双码核对。
+- sample_id: D020
+  family: 家电配件库阴角
+  tags:
+  - 术语噪声
+  - 信息缺失
+  transcript: '客户：我们这家厨电厂的配件库收小盒，角落太暗，扣德128经常瞄空。想借个轻便手持在收货班试两天。
+
+    销售：日量有数么？后面要绑定整机？
+
+    客户：都不用写。只做小盒入库，钱暂按2万，量还没统计。'
+  gold_need_profile:
+    industry: 家电
+    scenario: 出入库识别
+    barcode_types:
+    - Code128
+    daily_volume: null
+    budget_range: 2万
+    decision_roles: []
+    concerns:
+    - 暗光环境
+    - 轻便
+    competitors: []
+    purchase_stage: 评估
+  gold_retrieval:
+    product:
+    - SR100-S8
+    case: []
+    pain:
+    - 痛点E1
+  rationale: 入门便携机支持仓库扫码与补光。暗角可引用 E1，家电整机配对和大件标签无关。

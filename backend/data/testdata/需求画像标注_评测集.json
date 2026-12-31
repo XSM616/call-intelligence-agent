@@ -1,0 +1,686 @@
+{
+  "version": "1.0",
+  "total": 20,
+  "samples": [
+    {
+      "sample_id": "E01",
+      "customer": "某中成药厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本1",
+      "gold_need_profile": {
+        "industry": "药品",
+        "scenario": "追溯码查询",
+        "barcode_types": [
+          "DataMatrix"
+        ],
+        "daily_volume": "日产12000盒",
+        "budget_range": "8万",
+        "decision_roles": [
+          "生产负责人(周经理)"
+        ],
+        "concerns": [
+          "识别速度",
+          "与产线节拍匹配"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E02",
+      "customer": "某冲压件厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本2",
+      "gold_need_profile": {
+        "industry": "汽车零部件",
+        "scenario": "多标签复核",
+        "barcode_types": [
+          "Code128+QR"
+        ],
+        "daily_volume": "日产3000料盒",
+        "budget_range": "2万/台",
+        "decision_roles": [
+          "质量主管(孙工)"
+        ],
+        "concerns": [
+          "防错贴",
+          "油污环境"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "对比"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E03",
+      "customer": "某矿泉水厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本3",
+      "gold_need_profile": {
+        "industry": "食品饮料",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "喷码(日期+批号)"
+        ],
+        "daily_volume": "日产50000瓶",
+        "budget_range": "5万",
+        "decision_roles": [
+          "厂长(吴总)"
+        ],
+        "concerns": [
+          "识别速度",
+          "防漏喷"
+        ],
+        "competitors": "某国产竞品",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "明确",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E04",
+      "customer": "某云仓",
+      "transcript_ref": "通话转写_扩展20段.md 样本4",
+      "gold_need_profile": {
+        "industry": "电商物流",
+        "scenario": "整托批量识别",
+        "barcode_types": [
+          "一维码+QR"
+        ],
+        "daily_volume": "日均30000件",
+        "budget_range": "8万",
+        "decision_roles": [
+          "运营经理(郑经理)"
+        ],
+        "concerns": [
+          "整托扫描",
+          "双码"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "决策"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E05",
+      "customer": "某手术耗材厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本5",
+      "gold_need_profile": {
+        "industry": "医疗器械",
+        "scenario": "UDI合规",
+        "barcode_types": [
+          "UDI+DataMatrix"
+        ],
+        "daily_volume": "日产2000个",
+        "budget_range": "未提及",
+        "decision_roles": [
+          "法规部(钱老师)"
+        ],
+        "concerns": [
+          "UDI合规",
+          "三类器械"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "未提及",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E06",
+      "customer": "某紧固件厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本6",
+      "gold_need_profile": {
+        "industry": "汽车零部件",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "DataMatrix(金属件)"
+        ],
+        "daily_volume": "日产1500件",
+        "budget_range": "未提及",
+        "decision_roles": [
+          "车间主任(何主任)"
+        ],
+        "concerns": [
+          "褶皱码识别率",
+          "固定式"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "未提及",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E07",
+      "customer": "某粮油厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本7",
+      "gold_need_profile": {
+        "industry": "食品饮料",
+        "scenario": "多标签复核",
+        "barcode_types": [
+          "QR+一维码"
+        ],
+        "daily_volume": "日产8000箱",
+        "budget_range": "3万",
+        "decision_roles": [
+          "品控(林工)"
+        ],
+        "concerns": [
+          "外箱内袋一致性",
+          "WMS对接"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E08",
+      "customer": "某涂料厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本8",
+      "gold_need_profile": {
+        "industry": "化工",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "DataMatrix(桶身)"
+        ],
+        "daily_volume": "日产600桶",
+        "budget_range": "6万",
+        "decision_roles": [
+          "生产(程总)"
+        ],
+        "concerns": [
+          "耐腐蚀环境",
+          "远距离识别"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E09",
+      "customer": "某快递驿站",
+      "transcript_ref": "通话转写_扩展20段.md 样本9",
+      "gold_need_profile": {
+        "industry": "电商物流",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "面单一维码"
+        ],
+        "daily_volume": "日均20000件",
+        "budget_range": "4万",
+        "decision_roles": [
+          "站点负责人(熊站长)"
+        ],
+        "concerns": [
+          "手持轻便",
+          "续航"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "对比"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E10",
+      "customer": "某连锁药房",
+      "transcript_ref": "通话转写_扩展20段.md 样本10",
+      "gold_need_profile": {
+        "industry": "药品流通",
+        "scenario": "追溯码查询",
+        "barcode_types": [
+          "DataMatrix"
+        ],
+        "daily_volume": "120家门店",
+        "budget_range": "未提及",
+        "decision_roles": [
+          "信息部(段经理)"
+        ],
+        "concerns": [
+          "批量验真",
+          "窜货"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "未提及",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E11",
+      "customer": "某洗护用品厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本11",
+      "gold_need_profile": {
+        "industry": "日化",
+        "scenario": "产线嵌入识别",
+        "barcode_types": [
+          "喷码+QR"
+        ],
+        "daily_volume": "日产30000瓶",
+        "budget_range": "7万",
+        "decision_roles": [
+          "设备部(袁工)"
+        ],
+        "concerns": [
+          "产线节拍",
+          "IO触发"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E12",
+      "customer": "某小家电厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本12",
+      "gold_need_profile": {
+        "industry": "家电",
+        "scenario": "多标签复核",
+        "barcode_types": [
+          "一维码+DataMatrix"
+        ],
+        "daily_volume": "日产4000台",
+        "budget_range": "未提及",
+        "decision_roles": [
+          "品质(邵经理)"
+        ],
+        "concerns": [
+          "整机标签比对",
+          "追溯"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "未提及",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E13",
+      "customer": "某电池PACK厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本13",
+      "gold_need_profile": {
+        "industry": "新能源电池",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "DataMatrix(电芯)"
+        ],
+        "daily_volume": "日产10000个",
+        "budget_range": "10万",
+        "decision_roles": [
+          "工艺(韩工)"
+        ],
+        "concerns": [
+          "高速识别",
+          "暗光环境"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "对比"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E14",
+      "customer": "某烟草物流中心",
+      "transcript_ref": "通话转写_扩展20段.md 样本14",
+      "gold_need_profile": {
+        "industry": "烟草",
+        "scenario": "整托批量识别",
+        "barcode_types": [
+          "一维码+QR"
+        ],
+        "daily_volume": "日均5000件",
+        "budget_range": "未提及",
+        "decision_roles": [
+          "仓储(罗主管)"
+        ],
+        "concerns": [
+          "整托扫描",
+          "烟箱码"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "未提及",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E15",
+      "customer": "某汽车配件商",
+      "transcript_ref": "通话转写_扩展20段.md 样本15",
+      "gold_need_profile": {
+        "industry": "汽车整车",
+        "scenario": "防窜货溯源",
+        "barcode_types": [
+          "DataMatrix"
+        ],
+        "daily_volume": "日产2000台",
+        "budget_range": "12万",
+        "decision_roles": [
+          "售后(姜部长)"
+        ],
+        "concerns": [
+          "窜货查询",
+          "扫码核验"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E16",
+      "customer": "某生物制药厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本16",
+      "gold_need_profile": {
+        "industry": "药品",
+        "scenario": "整托批量识别",
+        "barcode_types": [
+          "DataMatrix"
+        ],
+        "daily_volume": "日产15000盒",
+        "budget_range": "9万",
+        "decision_roles": [
+          "生产(费厂长)"
+        ],
+        "concerns": [
+          "整托",
+          "追溯码合规"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "决策"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E17",
+      "customer": "某果汁厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本17",
+      "gold_need_profile": {
+        "industry": "食品饮料",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "QR(瓶盖)"
+        ],
+        "daily_volume": "日产20000瓶",
+        "budget_range": "3.5万",
+        "decision_roles": [
+          "老板(佟总)"
+        ],
+        "concerns": [
+          "成本",
+          "误剔率"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "对比"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E18",
+      "customer": "某医用耗材厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本18",
+      "gold_need_profile": {
+        "industry": "医疗器械",
+        "scenario": "单标签识别",
+        "barcode_types": [
+          "UDI(低值耗材)"
+        ],
+        "daily_volume": "日产5000个",
+        "budget_range": "5万",
+        "decision_roles": [
+          "生产(湛工)"
+        ],
+        "concerns": [
+          "UDI-DI/PI",
+          "成本"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "了解"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E19",
+      "customer": "某电商仓配中心",
+      "transcript_ref": "通话转写_扩展20段.md 样本19",
+      "gold_need_profile": {
+        "industry": "电商物流",
+        "scenario": "出入库识别",
+        "barcode_types": [
+          "一维码"
+        ],
+        "daily_volume": "日均40000件",
+        "budget_range": "6万",
+        "decision_roles": [
+          "仓储(邵经理)"
+        ],
+        "concerns": [
+          "出入库效率",
+          "对接WMS"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    },
+    {
+      "sample_id": "E20",
+      "customer": "某变速箱厂",
+      "transcript_ref": "通话转写_扩展20段.md 样本20",
+      "gold_need_profile": {
+        "industry": "汽车零部件",
+        "scenario": "整托批量识别",
+        "barcode_types": [
+          "Code128+QR"
+        ],
+        "daily_volume": "日产800托",
+        "budget_range": "9万",
+        "decision_roles": [
+          "物流(邹经理)"
+        ],
+        "concerns": [
+          "整托",
+          "托盘码"
+        ],
+        "competitors": "未提及",
+        "purchase_stage": "评估"
+      },
+      "confidence_expected": {
+        "industry": "明确",
+        "scenario": "明确",
+        "barcode_types": "明确",
+        "daily_volume": "明确",
+        "budget_range": "明确",
+        "decision_roles": "明确",
+        "concerns": "明确",
+        "competitors": "未提及",
+        "purchase_stage": "明确"
+      }
+    }
+  ]
+}

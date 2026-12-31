@@ -1,0 +1,20 @@
+# conda 环境定义
+#
+#   conda env create -f environment.yml
+#   conda activate call-agent
+#
+# 说明：Python 依赖全部走 pip 而不是 conda channel。
+# 原因是 langgraph / python-pptx / pydantic-settings 这几个在 conda-forge 上
+# 版本滞后（甚至没有），混装容易出现 conda 和 pip 各装一份、import 到旧版本的问题。
+# 所以这里只用 conda 管 Python 解释器本身，包管理交给 pip 一家。
+
+name: call-agent
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r backend/requirements.txt

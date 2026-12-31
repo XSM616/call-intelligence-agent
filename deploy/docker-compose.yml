@@ -1,0 +1,217 @@
+# 完整编排（需求文档 7 非功能需求：Docker Compose 编排 llm/embedding/asr/backend/milvus）
+#
+# 分 profile 启动，按手上的硬件来：
+#   docker compose up -d backend frontend          # 只起应用（LLM 走云端 API）
+#   docker compose --profile milvus up -d          # 加向量库
+#   docker compose --profile gpu up -d             # 加 vLLM + BGE-M3 + FunASR（需 NVIDIA GPU）
+#   docker compose --profile full up -d            # 全套私有化，数据不出内网
+
+name: call-intelligence-agent
+
+services:
+  # ======================= 应用 =======================
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    container_name: cia-backend
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8080
+    working_dir: /app/backend
+    ports: ["8080:8080"]
+    # required:false —— 仓库里只有 .env.example，没有 .env。写成 `env_file: [../.env]`
+    # 时整个 compose 连解析都过不去（`env file ... not found`），一行镜像都拉不到。
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONIOENCODING=utf-8
+      # 必须显式指到容器内路径。宿主机的 .env 里 TESTDATA_DIR 是宿主机路径，
+      # 传进容器解析不到，KBManager.load_all() 会直接 FileNotFoundError。
+      - TESTDATA_DIR=/app/testdata
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+    volumes:
+      - ../outputs:/app/outputs
+      - ../backend/data:/app/backend/data
+      - ${TESTDATA_DIR:-../backend/data/testdata}:/app/testdata:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    container_name: cia-frontend
+    command: streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0
+    working_dir: /app
+    ports: ["8501:8501"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      - PYTHONIOENCODING=utf-8
+      - TESTDATA_DIR=/app/testdata
+    volumes:
+      - ../outputs:/app/outputs
+      - ${TESTDATA_DIR:-../backend/data/testdata}:/app/testdata:ro
+    depends_on: [backend]
+    restart: unless-stopped
+
+  # ======================= 会话存储 =======================
+  # 放默认 profile：镜像只有十几 MB，而"多实例共享会话 + 按用户隔离"
+  # （spec 验收 14）不起 Redis 就演示不了，退化成进程内内存。
+  redis:
+    image: redis:7-alpine
+    container_name: cia-redis
+    command: redis-server --save 60 1 --appendonly no
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ======================= 向量库 =======================
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.14
+    container_name: cia-etcd
+    profiles: [milvus, full]
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes: [etcd-data:/etcd]
+
+  minio:
+    image: minio/minio:RELEASE.2024-05-28T17-19-04Z
+    container_name: cia-minio
+    profiles: [milvus, full]
+    environment:
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+    command: minio server /minio_data
+    volumes: [minio-data:/minio_data]
+
+  milvus:
+    image: milvusdb/milvus:v2.4.13
+    container_name: cia-milvus
+    profiles: [milvus, full]
+    command: ["milvus", "run", "standalone"]
+    environment:
+      - ETCD_ENDPOINTS=etcd:2379
+      - MINIO_ADDRESS=minio:9000
+    ports: ["19530:19530", "9091:9091"]
+    volumes: [milvus-data:/var/lib/milvus]
+    depends_on: [etcd, minio]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      retries: 10
+
+  # ======================= 推理服务（GPU）=======================
+  llm:
+    extends:
+      file: vllm/serve.yaml
+      service: llm
+    profiles: [gpu, full]
+
+  embedding:
+    image: ghcr.io/huggingface/text-embeddings-inference:1.5
+    container_name: cia-embedding
+    profiles: [gpu, full]
+    command: ["--model-id", "BAAI/bge-m3", "--port", "80"]
+    ports: ["8001:80"]
+    volumes: [hf-cache:/data]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+  # ASR 说明：FunASR 是**进程内**加载的（见 asr_agent.ASRAgent._funasr_transcribe），
+  # 不是独立微服务。要启用本地转写，用下面这个 backend 变体替换默认 backend：
+  #   docker compose --profile full up -d backend-asr
+  # 它装了 funasr 依赖并挂载模型缓存；同时把 ASR_PROVIDER 设为 funasr。
+  backend-asr:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        INSTALL_ASR: "1"
+        APT_MIRROR: ${APT_MIRROR:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    container_name: cia-backend-asr
+    profiles: [full]
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8080
+    working_dir: /app/backend
+    ports: ["8080:8080"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      - ASR_PROVIDER=funasr
+      - PYTHONIOENCODING=utf-8
+      - TESTDATA_DIR=/app/testdata
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+    volumes:
+      - ../outputs:/app/outputs
+      - modelscope-cache:/root/.cache/modelscope
+      - ${TESTDATA_DIR:-../backend/data/testdata}:/app/testdata:ro
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+  # ======================= 监控（Prometheus + Grafana）=======================
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: cia-prometheus
+    profiles: [monitoring, full]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    # 宿主机端口可覆盖：9090/3000 很容易被 minio、其他项目的看板占掉，
+    # 冲突时改 deploy/.env 里的 PROMETHEUS_PORT / GRAFANA_PORT 即可。
+    ports: ["${PROMETHEUS_PORT:-9090}:9090"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: cia-grafana
+    profiles: [monitoring, full]
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      # provisioning 目录要的是 provider YAML（datasources/*.yml + dashboards/*.yml），
+      # 不是 dashboard JSON。之前直接把 dashboard.json 挂进 dashboards/ 目录，
+      # Grafana 起来后看板是空的——provider 配置里指向的目录才放 JSON。
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboard.json:/var/lib/grafana/dashboards/cia.json:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["${GRAFANA_PORT:-3000}:3000"]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+volumes:
+  etcd-data:
+  minio-data:
+  milvus-data:
+  hf-cache:
+  modelscope-cache:
+  prometheus-data:
+  grafana-data:
+  redis-data:
